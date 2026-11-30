@@ -410,6 +410,7 @@ export default function EventsUserPortal({
   eventTicketFeePercent = 5
 }) {
   const [registeringEvent, setRegisteringEvent] = useState(null); // Event model open for register
+  const [regionalMismatchNotice, setRegionalMismatchNotice] = useState(null);
   const [generatedTicketCode, setGeneratedTicketCode] = useState('');
   const [showRoleWarning, setShowRoleWarning] = useState(false);
   const [fullName, setFullName] = useState('');
@@ -585,6 +586,18 @@ export default function EventsUserPortal({
     
     const matchedUser = users.find(u => u.username?.toLowerCase() === currentUser.username?.toLowerCase());
     const userProfile = matchedUser ? { ...matchedUser, ...currentUser } : currentUser;
+    if (registeringEvent?.areaMode === 'regional') {
+      const userReg = (userProfile?.userRegional || '').toLowerCase().trim();
+      const evtReg = (registeringEvent?.areaRegional || '').toLowerCase().trim();
+      if (!evtReg || userReg !== evtReg) {
+        setRegionalMismatchNotice({
+          eventTitle: registeringEvent.title,
+          requiredRegional: registeringEvent.areaRegional || '-',
+          userRegional: userProfile?.userRegional || 'Belum diatur'
+        });
+        return;
+      }
+    }
     const profileCheck = checkUserProfileComplete(userProfile);
     if (!profileCheck.isComplete) {
       alert(`Lengkapi profil Anda (${profileCheck.missingFields.join(', ')}) untuk dapat mendaftar Campaign.`);
@@ -2006,19 +2019,26 @@ export default function EventsUserPortal({
                             if (isRegionalEvent && !isUserRegionalMatch) {
                               return (
                                 <button 
+                                  type="button"
                                   className="btn btn-secondary" 
-                                  disabled
+                                  onClick={() => {
+                                    setRegionalMismatchNotice({
+                                      eventTitle: evt.title,
+                                      requiredRegional: evt.areaRegional || '-',
+                                      userRegional: currentUser?.userRegional || 'Belum diatur'
+                                    });
+                                  }}
                                   style={{ 
                                     width: '100%', 
                                     justifyContent: 'center',
-                                    background: 'rgba(239, 68, 68, 0.05)',
-                                    border: '1px solid rgba(239, 68, 68, 0.1)',
+                                    background: 'rgba(239, 68, 68, 0.08)',
+                                    border: '1px solid rgba(239, 68, 68, 0.25)',
                                     padding: '14px 28px',
                                     borderRadius: '30px',
                                     fontSize: '0.92rem',
                                     fontWeight: 'bold',
                                     color: '#ef4444',
-                                    cursor: 'not-allowed'
+                                    cursor: 'pointer'
                                   }}
                                 >
                                   <span>Khusus Regional {evt.areaRegional} (Lokasi Anda: {currentUser?.userRegional || '-'})</span>
@@ -5088,6 +5108,73 @@ onMouseLeave={(e) => {
               >
                 Batal
               </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+      {regionalMismatchNotice && createPortal(
+        <div
+          className="modal-overlay"
+          onClick={() => setRegionalMismatchNotice(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.55)',
+            backdropFilter: 'blur(4px)',
+            zIndex: 99999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '420px',
+              background: '#ffffff',
+              borderRadius: '18px',
+              border: '1px solid #e2e8f0',
+              boxShadow: '0 20px 50px rgba(15, 23, 42, 0.2)',
+              padding: '24px',
+              textAlign: 'center'
+            }}
+          >
+            <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#fef2f2', color: '#ef4444', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto', border: '1px solid #fecaca' }}>
+              <MapPin size={22} />
+            </div>
+            <h3 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', fontWeight: '800', color: '#0f172a' }}>
+              Campaign Khusus Regional
+            </h3>
+            <p style={{ margin: '0 0 14px 0', fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
+              Maaf, campaign <strong>{regionalMismatchNotice.eventTitle}</strong> hanya dapat diikuti oleh kreator dari regional{' '}
+              <strong style={{ color: '#ef4444' }}>{regionalMismatchNotice.requiredRegional}</strong>.
+            </p>
+            <div style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', fontSize: '0.78rem', color: '#334155', marginBottom: '18px' }}>
+              Lokasi profil Anda saat ini: <strong>{regionalMismatchNotice.userRegional}</strong>
+            </div>
+            <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+              <button
+                type="button"
+                onClick={() => setRegionalMismatchNotice(null)}
+                style={{ flex: 1, padding: '10px 16px', borderRadius: '10px', border: 'none', background: '#0f172a', color: '#ffffff', fontWeight: '700', fontSize: '0.84rem', cursor: 'pointer' }}
+              >
+                Mengerti
+              </button>
+              {onEditProfileClick && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRegionalMismatchNotice(null);
+                    onEditProfileClick();
+                  }}
+                  style={{ flex: 1, padding: '10px 16px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontWeight: '700', fontSize: '0.84rem', cursor: 'pointer' }}
+                >
+                  Cek Profil
+                </button>
+              )}
             </div>
           </div>
         </div>,
