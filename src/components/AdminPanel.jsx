@@ -3068,7 +3068,7 @@ export default function AdminPanel({
                       <button
                         type="button"
                         onClick={() => window.print()}
-                        style={{ padding: '7px 12px', borderRadius: '8px', border: 'none', background: 'var(--primary-color, #2563eb)', color: '#fff', fontSize: '0.78rem', fontWeight: '600', cursor: 'pointer' }}
+                        style={{ padding: '7px 14px', borderRadius: '8px', border: 'none', background: '#0f172a', color: '#ffffff', fontSize: '0.78rem', fontWeight: '600', cursor: 'pointer' }}
                       >
                         Export PDF / Print
                       </button>
