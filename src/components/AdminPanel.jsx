@@ -3526,7 +3526,7 @@ export default function AdminPanel({
                                 </div>
                               </td>
                               {selectedManageEvent.budgetMode !== 'submit' && <td style={{ textAlign: 'right', fontWeight: '700', color: 'var(--text-primary)' }}>{sub.views?.toLocaleString('id-ID') || 0}</td>}
-                              {selectedManageEvent.budgetMode !== 'submit' && <td style={{ textAlign: 'right', color: '#f43f5e' }}>â¤ï¸ {sub.likes?.toLocaleString('id-ID') || 0}</td>}
+                              {selectedManageEvent.budgetMode !== 'submit' && <td style={{ textAlign: 'right', color: '#f43f5e', fontWeight: '600' }}>&#9829; {sub.likes?.toLocaleString('id-ID') || 0}</td>}
                               {selectedManageEvent.budgetMode !== 'views' && (
                                 <td style={{ textAlign: 'center' }}>
                                   {selectedManageEvent.budgetMode === 'submit' ? (
