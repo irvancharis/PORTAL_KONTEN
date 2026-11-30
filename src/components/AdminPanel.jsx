@@ -2969,7 +2969,8 @@ export default function AdminPanel({
                   label: 'Kelola Voucher / Gift',
                   count: (gifts || []).filter(g => g.eventId === selectedManageEvent.id && g.giftType === 'voucher' && g.status === 'active').length
                 },
-                { id: 'finance', label: 'Keuangan Event', count: 0 }
+                { id: 'finance', label: 'Keuangan Event', count: 0 },
+                { id: 'insight', label: 'Insight & Report', count: 0 }
               ].filter(Boolean).map(tab => {
                 const isActive = innerManageTab === tab.id;
                 return (
@@ -3004,6 +3005,165 @@ export default function AdminPanel({
             </div>
 
             {/* Inner Tab Contents */}
+            {innerManageTab === 'insight' && (() => {
+              const evt = selectedManageEvent;
+              const parts = eventParticipants.filter(p => p.eventId === evt.id);
+              const approvedParts = parts.filter(p => p.status === 'approved' || p.checkedIn);
+              const subs = eventSubmissions.filter(s => s.eventId === evt.id);
+              const uniqueCreators = new Set(subs.map(s => s.userId || s.creatorId || s.userEmail)).size;
+              const totalViews = subs.reduce((acc, s) => acc + (Number(s.views) || 0), 0);
+              const avgViews = subs.length > 0 ? Math.round(totalViews / subs.length) : 0;
+              const totalBudget = Number(evt.campaignBudget) || 0;
+              const remBudget = evt.remainingBudget !== undefined ? Number(evt.remainingBudget) : totalBudget;
+              const spentBudget = Math.max(0, totalBudget - remBudget);
+              const budgetPct = totalBudget > 0 ? Math.min(100, Math.round((spentBudget / totalBudget) * 100)) : 0;
+              const approvalRate = parts.length > 0 ? Math.round((approvedParts.length / parts.length) * 100) : 0;
+              const costPerSub = subs.length > 0 && spentBudget > 0 ? Math.round(spentBudget / subs.length) : 0;
+
+              const regionMap = {};
+              [...parts, ...subs].forEach(item => {
+                const reg = item.regional || item.city || item.location;
+                if (reg) regionMap[reg] = (regionMap[reg] || 0) + 1;
+              });
+              const topRegions = Object.entries(regionMap)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5);
+              const totalRegCount = topRegions.reduce((acc, [, c]) => acc + c, 0) || 1;
+
+              const topWorks = [...subs]
+                .sort((a, b) => ((Number(b.views) || 0) + (Number(b.score) || 0) * 100) - ((Number(a.views) || 0) + (Number(a.score) || 0) * 100))
+                .slice(0, 3);
+
+              const copyReportText = () => {
+                const text = [
+                  `CAMPAIGN INSIGHT & REPORT: ${evt.title}`,
+                  `Partisipasi: ${parts.length} peserta (${approvedParts.length} disetujui / ${approvalRate}%)`,
+                  `Karya Masuk: ${subs.length} karya dari ${uniqueCreators} kreator`,
+                  `Total Views: ${totalViews.toLocaleString('id-ID')} (rata-rata ${avgViews.toLocaleString('id-ID')}/karya)`,
+                  `Penyerapan Budget: Rp ${spentBudget.toLocaleString('id-ID')} / Rp ${totalBudget.toLocaleString('id-ID')} (${budgetPct}%)`
+                ].join('\n');
+                navigator.clipboard?.writeText(text);
+                alert('Ringkasan report berhasil disalin ke clipboard!');
+              };
+
+              return (
+                <div className="inner-tab-content animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                    <div>
+                      <h4 style={{ color: 'var(--text-primary)', fontWeight: '700', fontSize: '1rem', margin: 0 }}>
+                        Campaign Insight & Report
+                      </h4>
+                      <p style={{ color: 'var(--text-secondary)', fontSize: '0.78rem', margin: '2px 0 0 0' }}>
+                        Ringkasan performa & nilai jual untuk {evt.title}
+                      </p>
+                    </div>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="button"
+                        onClick={copyReportText}
+                        style={{ padding: '7px 12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-secondary)', color: 'var(--text-primary)', fontSize: '0.78rem', fontWeight: '600', cursor: 'pointer' }}
+                      >
+                        Salin Ringkasan
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => window.print()}
+                        style={{ padding: '7px 12px', borderRadius: '8px', border: 'none', background: 'var(--primary-color, #2563eb)', color: '#fff', fontSize: '0.78rem', fontWeight: '600', cursor: 'pointer' }}
+                      >
+                        Export PDF / Print
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 4 KPI Cards */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
+                    <div className="glass-panel" style={{ padding: '14px', borderRadius: '12px' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>Total Partisipasi</div>
+                      <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)' }}>{parts.length} Peserta</div>
+                      <div style={{ fontSize: '0.72rem', color: '#10b981', marginTop: '2px' }}>{approvedParts.length} disetujui ({approvalRate}%)</div>
+                    </div>
+                    <div className="glass-panel" style={{ padding: '14px', borderRadius: '12px' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>Karya & Kreator</div>
+                      <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)' }}>{subs.length} Karya</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '2px' }}>{uniqueCreators} kreator unik</div>
+                    </div>
+                    <div className="glass-panel" style={{ padding: '14px', borderRadius: '12px' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>Total Reach / Views</div>
+                      <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)' }}>{totalViews.toLocaleString('id-ID')}</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '2px' }}>Rata-rata {avgViews.toLocaleString('id-ID')} / karya</div>
+                    </div>
+                    <div className="glass-panel" style={{ padding: '14px', borderRadius: '12px' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>Penyerapan Budget</div>
+                      <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)' }}>{budgetPct}%</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '2px' }}>Rp {spentBudget.toLocaleString('id-ID')} / Rp {totalBudget.toLocaleString('id-ID')}</div>
+                    </div>
+                  </div>
+
+                  {/* Breakdown Grid */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
+                    <div className="glass-panel" style={{ padding: '16px', borderRadius: '12px' }}>
+                      <h5 style={{ margin: '0 0 12px 0', fontSize: '0.85rem', fontWeight: '700', color: 'var(--text-primary)' }}>Sebaran Regional Kreator</h5>
+                      {topRegions.length === 0 ? (
+                        <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0 }}>Belum ada data regional peserta.</p>
+                      ) : (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                          {topRegions.map(([reg, count]) => {
+                            const pct = Math.round((count / totalRegCount) * 100);
+                            return (
+                              <div key={reg}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', marginBottom: '3px' }}>
+                                  <span style={{ color: 'var(--text-primary)', fontWeight: '600' }}>{reg}</span>
+                                  <span style={{ color: 'var(--text-secondary)' }}>{count} ({pct}%)</span>
+                                </div>
+                                <div style={{ height: '6px', background: 'var(--bg-secondary)', borderRadius: '999px', overflow: 'hidden' }}>
+                                  <div style={{ width: `${pct}%`, height: '100%', background: 'var(--primary-color, #2563eb)', borderRadius: '999px' }} />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="glass-panel" style={{ padding: '16px', borderRadius: '12px' }}>
+                      <h5 style={{ margin: '0 0 12px 0', fontSize: '0.85rem', fontWeight: '700', color: 'var(--text-primary)' }}>Top 3 Karya Terbaik</h5>
+                      {topWorks.length === 0 ? (
+                        <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0 }}>Belum ada karya yang masuk.</p>
+                      ) : (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                          {topWorks.map((w, idx) => (
+                            <div key={w.id || idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem', paddingBottom: '8px', borderBottom: idx < topWorks.length - 1 ? '1px solid var(--border-color)' : 'none' }}>
+                              <div>
+                                <div style={{ fontWeight: '700', color: 'var(--text-primary)' }}>#{idx + 1} {w.creatorName || w.userName || w.userEmail || 'Kreator'}</div>
+                                <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+                                  {(Number(w.views) || 0).toLocaleString('id-ID')} views {w.score !== null && w.score !== undefined ? `• Skor ${w.score}` : ''}
+                                </div>
+                              </div>
+                              {w.workUrl && (
+                                <a href={w.workUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.72rem', fontWeight: '600', color: 'var(--primary-color, #2563eb)', textDecoration: 'none' }}>
+                                  Lihat →
+                                </a>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Value Summary */}
+                  <div className="glass-panel" style={{ padding: '14px 16px', borderRadius: '12px', borderLeft: '4px solid #10b981' }}>
+                    <div style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '4px' }}>Ringkasan Nilai Jual</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                      {costPerSub > 0
+                        ? `Efisiensi biaya saat ini Rp ${costPerSub.toLocaleString('id-ID')} per karya masuk dari ${uniqueCreators} kreator aktif.`
+                        : `Campaign ini telah menjangkau ${parts.length} peserta dengan tingkat persetujuan ${approvalRate}%.`}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+
             {innerManageTab === 'participants' && (
               <div className="inner-tab-content animate-fade-in">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
