@@ -3514,14 +3514,18 @@ export default function AdminPanel({
                           {filtered.map(sub => (
                             <tr key={sub.id} className="table-row-hover">
                               <td>
-                                <strong style={{ color: 'white' }}>{sub.title}</strong>
-                                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Oleh: {sub.participantName} ({sub.email})</div>
+                                <strong style={{ color: 'var(--text-primary)' }}>{sub.title}</strong>
+                                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                                  Oleh: {sub.participantName}{sub.email ? ` (${sub.email})` : ''}
+                                </div>
                               </td>
                               <td>
-                                <span style={{ fontSize: '0.75rem', background: 'rgba(255,255,255,0.05)', color: 'white', padding: '2px 8px', borderRadius: '12px', marginRight: '8px' }}>{sub.platform || 'YouTube'}</span>
-                                <a href={sub.videoUrl} target="_blank" rel="noreferrer" style={{ color: 'white', textDecoration: 'underline', fontSize: '0.8rem' }}>{sub.platform?.toLowerCase() === 'googlereview' ? 'Buka Maps' : 'Buka Video'}</a>
+                                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                                  <span style={{ fontSize: '0.72rem', background: 'var(--bg-secondary)', color: 'var(--text-primary)', border: '1px solid var(--border-color)', padding: '2px 8px', borderRadius: '6px', fontWeight: '600' }}>{sub.platform || 'YouTube'}</span>
+                                  <a href={sub.videoUrl} target="_blank" rel="noreferrer" style={{ color: '#2563eb', textDecoration: 'none', fontSize: '0.78rem', fontWeight: '600' }}>{sub.platform?.toLowerCase() === 'googlereview' ? 'Buka Maps ↗' : 'Buka Video ↗'}</a>
+                                </div>
                               </td>
-                              {selectedManageEvent.budgetMode !== 'submit' && <td style={{ textAlign: 'right', fontWeight: 'bold', color: 'white' }}>{sub.views?.toLocaleString('id-ID') || 0}</td>}
+                              {selectedManageEvent.budgetMode !== 'submit' && <td style={{ textAlign: 'right', fontWeight: '700', color: 'var(--text-primary)' }}>{sub.views?.toLocaleString('id-ID') || 0}</td>}
                               {selectedManageEvent.budgetMode !== 'submit' && <td style={{ textAlign: 'right', color: '#f43f5e' }}>â¤ï¸ {sub.likes?.toLocaleString('id-ID') || 0}</td>}
                               {selectedManageEvent.budgetMode !== 'views' && (
                                 <td style={{ textAlign: 'center' }}>
@@ -3541,7 +3545,7 @@ export default function AdminPanel({
                                 </td>
                               )}
                               <td style={{ textAlign: 'center' }}>
-                                <button className="btn btn-secondary btn-sm" onClick={() => setPreviewSubmission(sub)} style={{ padding: '4px 10px', fontSize: '0.75rem', borderRadius: '20px' }}>Pratinjau</button>
+                                <button className="btn btn-sm" onClick={() => setPreviewSubmission(sub)} style={{ padding: '6px 14px', fontSize: '0.75rem', fontWeight: '600', borderRadius: '8px', background: '#0f172a', color: '#ffffff', border: 'none', cursor: 'pointer' }}>Pratinjau</button>
                               </td>
                             </tr>
                           ))}
