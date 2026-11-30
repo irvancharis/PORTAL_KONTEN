@@ -9830,43 +9830,118 @@ export default function AdminPanel({
             })()}
             {detailUserModal && createPortal(
               <div className="modal-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(4px)', zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
-                <div style={{ width: '100%', maxWidth: '520px', padding: '24px', borderRadius: '18px', background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 20px 50px rgba(15, 23, 42, 0.2)', maxHeight: '90vh', overflowY: 'auto' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid #e2e8f0' }}>
-                    <div>
-                      <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: '800', color: '#0f172a' }}>Detail Pengguna</h3>
-                      <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>@{detailUserModal.username}</p>
+                <div style={{ width: '100%', maxWidth: '580px', padding: '24px', borderRadius: '18px', background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 20px 50px rgba(15, 23, 42, 0.2)', maxHeight: '90vh', overflowY: 'auto' }}>
+                  {/* Header */}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px', paddingBottom: '14px', borderBottom: '1px solid #e2e8f0' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                      {detailUserModal.photoURL || detailUserModal.avatar ? (
+                        <img src={detailUserModal.photoURL || detailUserModal.avatar} alt={detailUserModal.username} style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #e2e8f0' }} />
+                      ) : (
+                        <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#0f172a', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '1.25rem' }}>
+                          {(detailUserModal.fullName || detailUserModal.name || detailUserModal.username || 'U').charAt(0).toUpperCase()}
+                        </div>
+                      )}
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                          <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: '800', color: '#0f172a' }}>
+                            {detailUserModal.fullName || detailUserModal.name || detailUserModal.organizerName || detailUserModal.username}
+                          </h3>
+                          <span style={{ fontSize: '0.68rem', fontWeight: '700', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '999px', background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1' }}>
+                            {detailUserModal.role || 'user'}
+                          </span>
+                          {(detailUserModal.isVerified || detailUserModal.verified) && (
+                            <span style={{ fontSize: '0.68rem', fontWeight: '700', padding: '2px 8px', borderRadius: '999px', background: '#dcfce7', color: '#15803d' }}>
+                              ✓ Terverifikasi
+                            </span>
+                          )}
+                        </div>
+                        <p style={{ margin: '3px 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
+                          @{detailUserModal.username} {detailUserModal.userRegional ? `• ${detailUserModal.userRegional}` : ''}
+                        </p>
+                      </div>
                     </div>
                     <button type="button" onClick={() => setDetailUserModal(null)} style={{ background: 'transparent', border: 'none', color: '#64748b', cursor: 'pointer' }}>
                       <X size={20} />
                     </button>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '0.84rem', marginBottom: '16px' }}>
-                    <div style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                      <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Nama Lengkap</div>
-                      <div style={{ fontWeight: '700', color: '#0f172a', marginTop: '2px' }}>{detailUserModal.fullName || detailUserModal.name || detailUserModal.organizerName || detailUserModal.username}</div>
+                  {/* Bio */}
+                  {(detailUserModal.bio || detailUserModal.description) && (
+                    <div style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '14px', fontSize: '0.82rem', color: '#334155', lineHeight: 1.5 }}>
+                      {detailUserModal.bio || detailUserModal.description}
+                    </div>
+                  )}
+
+                  {/* Quick Stats */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '16px' }}>
+                    <div style={{ padding: '10px 12px', background: '#f0fdf4', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
+                      <div style={{ fontSize: '0.68rem', color: '#166534', fontWeight: '700', textTransform: 'uppercase' }}>Saldo Dompet</div>
+                      <div style={{ fontWeight: '800', color: '#15803d', fontSize: '0.95rem', marginTop: '2px' }}>Rp {(detailUserModal.walletBalance || 0).toLocaleString('id-ID')}</div>
                     </div>
                     <div style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                      <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Role / Jabatan</div>
-                      <div style={{ fontWeight: '700', color: '#0f172a', marginTop: '2px', textTransform: 'uppercase' }}>{detailUserModal.role || 'user'}</div>
+                      <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Total Karya</div>
+                      <div style={{ fontWeight: '800', color: '#0f172a', fontSize: '0.95rem', marginTop: '2px' }}>
+                        {eventSubmissions.filter(s => s.userId === detailUserModal.id || (detailUserModal.email && s.email === detailUserModal.email)).length} Karya
+                      </div>
                     </div>
                     <div style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                      <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Email</div>
+                      <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Event Diikuti</div>
+                      <div style={{ fontWeight: '800', color: '#0f172a', fontSize: '0.95rem', marginTop: '2px' }}>
+                        {eventParticipants.filter(p => p.userId === detailUserModal.id || (detailUserModal.email && p.email === detailUserModal.email)).length} Event
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Contact & Identity */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '0.82rem', marginBottom: '14px' }}>
+                    <div style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                      <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Email</div>
                       <div style={{ fontWeight: '600', color: '#0f172a', marginTop: '2px', wordBreak: 'break-all' }}>{detailUserModal.email || '-'}</div>
                     </div>
                     <div style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                      <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>WhatsApp / HP</div>
+                      <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>WhatsApp / HP</div>
                       <div style={{ fontWeight: '600', color: '#0f172a', marginTop: '2px' }}>{detailUserModal.phone || detailUserModal.whatsapp || '-'}</div>
                     </div>
                     <div style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                      <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Regional</div>
+                      <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Regional</div>
                       <div style={{ fontWeight: '600', color: '#0f172a', marginTop: '2px' }}>{detailUserModal.userRegional || '-'}</div>
                     </div>
                     <div style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                      <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Saldo Dompet</div>
-                      <div style={{ fontWeight: '800', color: '#059669', marginTop: '2px' }}>Rp {(detailUserModal.walletBalance || 0).toLocaleString('id-ID')}</div>
+                      <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Status Akun</div>
+                      <div style={{ fontWeight: '600', color: '#0f172a', marginTop: '2px', textTransform: 'capitalize' }}>{detailUserModal.status || 'Aktif'}</div>
                     </div>
                   </div>
+
+                  {/* Skills */}
+                  {Array.isArray(detailUserModal.skills) && detailUserModal.skills.length > 0 && (
+                    <div style={{ marginBottom: '14px' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase', marginBottom: '6px' }}>Keahlian</div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                        {detailUserModal.skills.map((sk, i) => (
+                          <span key={i} style={{ fontSize: '0.74rem', padding: '3px 10px', borderRadius: '999px', background: '#f1f5f9', color: '#0f172a', fontWeight: '600', border: '1px solid #e2e8f0' }}>
+                            {sk}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Social Media & Portfolio */}
+                  {(detailUserModal.instagram || detailUserModal.tiktok || detailUserModal.youtube || detailUserModal.portfolioUrl) && (
+                    <div style={{ padding: '12px 14px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '14px', fontSize: '0.8rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase', marginBottom: '6px' }}>Media Sosial & Portofolio</div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', color: '#0f172a', fontWeight: '600' }}>
+                        {detailUserModal.instagram && <span>IG: {detailUserModal.instagram}</span>}
+                        {detailUserModal.tiktok && <span>TikTok: {detailUserModal.tiktok}</span>}
+                        {detailUserModal.youtube && <span>YT: {detailUserModal.youtube}</span>}
+                        {detailUserModal.portfolioUrl && (
+                          <a href={detailUserModal.portfolioUrl} target="_blank" rel="noreferrer" style={{ color: '#2563eb', textDecoration: 'none' }}>
+                            Portofolio ↗
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
 
                   {(detailUserModal.bankName || detailUserModal.bankAccountNumber) && (
                     <div style={{ padding: '12px 14px', background: '#f0f9ff', borderRadius: '10px', border: '1px solid #bae6fd', marginBottom: '16px', fontSize: '0.82rem' }}>
