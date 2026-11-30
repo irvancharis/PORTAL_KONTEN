@@ -9928,9 +9928,10 @@ export default function AdminPanel({
 
                   {/* Media Sosial & Portofolio */}
                   {(() => {
-                    const ig = detailUserModal.instagram || detailUserModal.instagramUrl || detailUserModal.socialMedia?.instagram;
-                    const tt = detailUserModal.tiktok || detailUserModal.tiktokUrl || detailUserModal.socialMedia?.tiktok;
-                    const yt = detailUserModal.youtube || detailUserModal.youtubeUrl || detailUserModal.socialMedia?.youtube;
+                    const ig = detailUserModal.instagramHandle || detailUserModal.instagram || detailUserModal.instagramUrl || detailUserModal.socialMedia?.instagram;
+                    const tt = detailUserModal.tiktokHandle || detailUserModal.tiktok || detailUserModal.tiktokUrl || detailUserModal.socialMedia?.tiktok;
+                    const yt = detailUserModal.youtubeHandle || detailUserModal.youtube || detailUserModal.youtubeUrl || detailUserModal.socialMedia?.youtube;
+                    const fb = detailUserModal.facebookHandle || detailUserModal.facebook || detailUserModal.socialMedia?.facebook;
                     const port = detailUserModal.portfolioUrl || detailUserModal.website || detailUserModal.socialMedia?.portfolio;
                     const renderLink = (val, base) => {
                       if (!val) return <span style={{ color: '#94a3b8' }}>-</span>;
@@ -9945,22 +9946,27 @@ export default function AdminPanel({
                       <div style={{ padding: '12px 14px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '14px', fontSize: '0.8rem' }}>
                         <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase', marginBottom: '8px' }}>Media Sosial & Portofolio</div>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 12px' }}>
-                          <div><span style={{ color: '#64748b', fontSize: '0.72rem', display: 'block' }}>Instagram</span>{renderLink(ig, 'https://instagram.com/')}</div>
-                          <div><span style={{ color: '#64748b', fontSize: '0.72rem', display: 'block' }}>TikTok</span>{renderLink(tt, 'https://tiktok.com/@')}</div>
-                          <div><span style={{ color: '#64748b', fontSize: '0.72rem', display: 'block' }}>YouTube</span>{renderLink(yt, 'https://youtube.com/@')}</div>
-                          <div><span style={{ color: '#64748b', fontSize: '0.72rem', display: 'block' }}>Portofolio / Web</span>{renderLink(port, 'https://')}</div>
+                          <div><span style={{ color: '#64748b', fontSize: '0.72rem', display: 'block' }}>Instagram {ig && <span style={{ color: '#15803d', fontWeight: '700' }}>✓</span>}</span>{renderLink(ig, 'https://instagram.com/')}</div>
+                          <div><span style={{ color: '#64748b', fontSize: '0.72rem', display: 'block' }}>TikTok {tt && <span style={{ color: '#15803d', fontWeight: '700' }}>✓</span>}</span>{renderLink(tt, 'https://tiktok.com/@')}</div>
+                          <div><span style={{ color: '#64748b', fontSize: '0.72rem', display: 'block' }}>YouTube {yt && <span style={{ color: '#15803d', fontWeight: '700' }}>✓</span>}</span>{renderLink(yt, 'https://youtube.com/@')}</div>
+                          <div><span style={{ color: '#64748b', fontSize: '0.72rem', display: 'block' }}>Facebook {fb && <span style={{ color: '#15803d', fontWeight: '700' }}>✓</span>}</span>{renderLink(fb, 'https://facebook.com/')}</div>
+                          <div style={{ gridColumn: '1 / -1' }}><span style={{ color: '#64748b', fontSize: '0.72rem', display: 'block' }}>Portofolio / Web</span>{renderLink(port, 'https://')}</div>
                         </div>
                       </div>
                     );
                   })()}
 
-                  {(detailUserModal.bankName || detailUserModal.bankAccountNumber) && (
-                    <div style={{ padding: '12px 14px', background: '#f0f9ff', borderRadius: '10px', border: '1px solid #bae6fd', marginBottom: '16px', fontSize: '0.82rem' }}>
-                      <div style={{ fontSize: '0.7rem', color: '#0369a1', fontWeight: '800', textTransform: 'uppercase', marginBottom: '4px' }}>Rekening Bank Pencairan</div>
-                      <div style={{ fontWeight: '700', color: '#0f172a' }}>{detailUserModal.bankName || '-'} • {detailUserModal.bankAccountNumber || '-'}</div>
-                      <div style={{ color: '#475569', fontSize: '0.78rem' }}>a.n. {detailUserModal.bankAccountHolder || '-'}</div>
-                    </div>
-                  )}
+                  <div style={{ padding: '12px 14px', background: '#f0f9ff', borderRadius: '10px', border: '1px solid #bae6fd', marginBottom: '16px', fontSize: '0.82rem' }}>
+                    <div style={{ fontSize: '0.7rem', color: '#0369a1', fontWeight: '800', textTransform: 'uppercase', marginBottom: '4px' }}>Rekening Bank Pencairan</div>
+                    {detailUserModal.bankName || detailUserModal.bankAccountNumber ? (
+                      <>
+                        <div style={{ fontWeight: '700', color: '#0f172a' }}>{detailUserModal.bankName || '-'} • {detailUserModal.bankAccountNumber || '-'}</div>
+                        <div style={{ color: '#475569', fontSize: '0.78rem' }}>a.n. {detailUserModal.bankAccountHolder || '-'}</div>
+                      </>
+                    ) : (
+                      <div style={{ color: '#64748b', fontSize: '0.78rem' }}>Belum ada rekening bank yang didaftarkan.</div>
+                    )}
+                  </div>
 
                   <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                     <button type="button" onClick={() => setDetailUserModal(null)} style={{ padding: '9px 20px', borderRadius: '10px', border: 'none', background: '#0f172a', color: '#ffffff', fontWeight: '700', fontSize: '0.85rem', cursor: 'pointer' }}>
