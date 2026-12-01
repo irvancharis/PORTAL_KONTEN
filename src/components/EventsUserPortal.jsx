@@ -439,8 +439,31 @@ export default function EventsUserPortal({
     setDoc(doc(db, 'confirmations', confId), newConf, { merge: true }).catch(() => {});
     const unsub = onSnapshot(doc(db, 'confirmations', confId), (snap) => {
       if (snap.exists() && snap.data().status === 'approved') {
+        const participantId = `part_${registeringEvent.id}_${uid}`;
+        const newPart = {
+          id: participantId,
+          eventId: registeringEvent.id,
+          userId: uid,
+          username: currentUser?.username || '',
+          name: currentUser?.fullName || currentUser?.name || currentUser?.organizerName || currentUser?.username || 'Peserta',
+          email: currentUser?.email || '',
+          phone: currentUser?.phone || currentUser?.whatsapp || '',
+          regional: currentUser?.userRegional || '',
+          status: 'approved',
+          isPaid: true,
+          paymentMethod: 'qris_dinamis',
+          paidAmount: qrisTotalAmount,
+          registeredAt: new Date().toISOString()
+        };
+        setDoc(doc(db, 'eventParticipants', participantId), newPart, { merge: true }).catch(() => {});
+        if (typeof setEventParticipants === 'function') {
+          setEventParticipants(prev => {
+            const exists = (prev || []).some(p => p.id === participantId);
+            return exists ? (prev || []).map(p => p.id === participantId ? { ...p, ...newPart } : p) : [newPart, ...(prev || [])];
+          });
+        }
         setRegisteringEvent(null);
-        alert('Pembayaran Tiket berhasil dikonfirmasi otomatis!');
+        alert('Pembayaran berhasil! Tiket Anda sudah aktif dan siap digunakan.');
       }
     });
     return () => unsub();
