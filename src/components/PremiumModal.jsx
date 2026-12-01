@@ -4,7 +4,8 @@ import { Crown, Check, X, QrCode, Landmark, ShieldCheck, ArrowRight, ArrowLeft, 
 import { DUITKU_CONFIG, DUITKU_PAYMENT_METHODS, requestDuitkuInquiry, fetchDuitkuPaymentMethods } from '../services/duitkuPaymentService';
 import { createMayarInvoicePayment, checkMayarPaymentStatus, fetchMayarPaymentChannels } from '../services/mayarPaymentService';
 import { createTripayPayment, TRIPAY_PAYMENT_METHODS } from '../services/tripayPaymentService';
-import { isFirebaseConfigured, saveFirestoreUser } from '../firebase';
+import { db, isFirebaseConfigured, saveFirestoreUser } from '../firebase';
+import { doc, setDoc, onSnapshot } from 'firebase/firestore';
 
 export default function PremiumModal({
   isOpen,
