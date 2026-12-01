@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { getActiveQrisForAmount, generateQrisUniqueCode } from '../utils/paymentMethodHelper';
 import { createPortal } from 'react-dom';
-import { Trophy, Calendar, Users, User, Award, FileVideo, CheckCircle2, Clock, XCircle, AlertTriangle, Send, Sparkles, Search, Wallet, ShieldCheck, Loader2, ArrowLeft, ChevronDown, X, Maximize2, ExternalLink, MapPin, ClipboardList, Play } from 'lucide-react';
+import { Trophy, Calendar, Users, User, Award, FileVideo, CheckCircle2, Clock, XCircle, AlertTriangle, Send, Sparkles, Search, Wallet, ShieldCheck, Loader2, ArrowLeft, ChevronDown, X, Maximize2, ExternalLink, MapPin, ClipboardList, Play, RefreshCw } from 'lucide-react';
 import { sendEmailNotification } from '../services/emailNotificationService';
 import { generateSecureTicketUrl } from '../utils/security';
 import { checkUserProfileComplete } from '../utils/helpers';
