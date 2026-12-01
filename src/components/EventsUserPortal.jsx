@@ -3678,7 +3678,7 @@ onMouseLeave={(e) => {
                               border: '1px solid #e2e8f0',
                               padding: '14px 16px',
                               borderRadius: '12px',
-                              display: 'flex',
+                              display: activeQris ? 'none' : 'flex',
                               justifyContent: 'space-between',
                               alignItems: 'center'
                             }}>
@@ -3700,8 +3700,8 @@ onMouseLeave={(e) => {
                                     <div style={{ fontSize: '0.82rem', fontWeight: '700', color: '#0f172a', marginTop: '4px' }}>ngonten.id Merchant</div>
                                   </div>
                                   <div style={{ textAlign: 'right' }}>
-                                    <div style={{ fontSize: '0.68rem', color: '#64748b' }}>Total Bayar</div>
-                                    <div style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a' }}>Rp {registeringEvent.ticketPrice.toLocaleString('id-ID')}</div>
+                                    <div style={{ fontSize: '0.68rem', color: '#64748b' }}>Total Bayar (Termasuk Kode Unik +{qrisUniqueCode})</div>
+                                    <div style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a' }}>Rp {qrisTotalAmount.toLocaleString('id-ID')}</div>
                                   </div>
                                 </div>
                                 <div className="qris-scan-frame" style={{ display: 'inline-block', padding: '12px', background: '#ffffff', borderRadius: '16px', border: '1.5px solid #bae6fd' }}>
