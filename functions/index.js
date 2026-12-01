@@ -232,9 +232,18 @@ exports.qrisNotificationWebhook = onRequest({ cors: true }, async (req, res) => 
           await db.collection('eventParticipants').doc(conf.targetId).set({ status: 'approved', isPaid: true }, { merge: true });
         } else if (conf.isEventPayment && conf.targetId) {
           await db.collection('events').doc(conf.targetId).set({ paymentStatus: 'paid' }, { merge: true });
-        } else if (conf.userId) {
+        } else if (conf.userId || conf.email || conf.username) {
           const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-          await db.collection('users').doc(conf.userId).set({ role: 'premium', isPremium: true, premiumExpiresAt: expiresAt }, { merge: true });
+          const premiumPatch = { role: 'premium', isPremium: true, premiumExpiresAt: expiresAt };
+          if (conf.userId) {
+            await db.collection('users').doc(conf.userId).set(premiumPatch, { merge: true });
+          }
+          if (conf.email) {
+            const byEmail = await db.collection('users').where('email', '==', conf.email).get();
+            for (const uDoc of byEmail.docs) {
+              await uDoc.ref.set(premiumPatch, { merge: true });
+            }
+          }
         }
         updated.push({ collection: 'confirmations', id: docSnap.id, amount });
         break;
