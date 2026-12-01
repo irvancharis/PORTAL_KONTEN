@@ -416,7 +416,9 @@ export default function EventsUserPortal({
 
   useEffect(() => {
     if (!registeringEvent || !registeringEvent.ticketPrice || registeringEvent.ticketPrice <= 0) return;
-    const activeQris = getActiveQrisForAmount(registeringEvent.ticketPrice);
+    const qrisUniqueCode = (parseInt(String(registeringEvent?.id || '').replace(/\D/g, '').slice(-3), 10) % 898) + 101;
+    const qrisTotalAmount = (registeringEvent.ticketPrice || 0) + qrisUniqueCode;
+    const activeQris = getActiveQrisForAmount(qrisTotalAmount);
     const uid = currentUser?.id || currentUser?.uid || currentUser?.username;
     if (!activeQris || !uid) return;
     const confId = `qris_tkt_${registeringEvent.id}_${uid}`;
@@ -425,7 +427,7 @@ export default function EventsUserPortal({
       userId: uid,
       username: currentUser?.username || '',
       email: currentUser?.email || '',
-      amount: registeringEvent.ticketPrice,
+      amount: qrisTotalAmount,
       isTicketPayment: true,
       eventId: registeringEvent.id,
       method: 'qris_dinamis',
