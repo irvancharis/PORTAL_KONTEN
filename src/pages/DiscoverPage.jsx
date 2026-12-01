@@ -594,16 +594,17 @@ export default function DiscoverPage({
                                       </span>
                                     )}
                                     <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                                      <Calendar size={13} style={{ marginRight: '6px', opacity: 0.7 }} />
-                                      <span>Pelaksanaan: {evt.date ? new Date(evt.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Belum ditentukan'}</span>
-                                    </span>
-                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                                       <MapPin size={13} style={{ marginRight: '6px', opacity: 0.7 }} />
                                       <span>Lokasi: {evt.location || 'Online'}</span>
                                     </span>
+                                    {evt.ticketPrice > 0 && (
+                                      <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.82rem', color: '#059669', fontWeight: '700' }}>
+                                        <span>Harga Tiket: Rp {Number(evt.ticketPrice).toLocaleString('id-ID')}</span>
+                                      </span>
+                                    )}
                                     <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: '700' }}>
                                       <Clock size={13} style={{ marginRight: '6px', opacity: 0.9, color: 'var(--text-primary)' }} />
-                                      <span>Waktu Pelaksanaan: {evt.deadline ? new Date(evt.deadline).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Tidak ada batas waktu'}</span>
+                                      <span>Waktu Pelaksanaan: {(evt.deadline || evt.date) ? new Date(evt.deadline || evt.date).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Belum ditentukan'}</span>
                                     </span>
                                   </span>
                                 </div>
