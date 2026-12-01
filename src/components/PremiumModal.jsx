@@ -1209,8 +1209,8 @@ export default function PremiumModal({
                         Simpan Gambar QRIS
                       </button>
                     </div>
-                    <div style={{ fontSize: '0.76rem', color: '#475569', marginTop: '10px', lineHeight: '1.5' }}>
-                      Setelah pembayaran berhasil, akun VIP Anda akan <strong>otomatis aktif</strong> dalam beberapa detik tanpa perlu upload bukti transfer.
+                    <div style={{ fontSize: '0.74rem', color: '#475569', marginTop: '10px', lineHeight: '1.5', background: '#ffffff', padding: '8px 12px', borderRadius: '8px', border: '1px solid #bae6fd', textAlign: 'left' }}>
+                      <strong>Info Kode Unik (+{qrisUniqueCode}):</strong> Tambahan kode unik digunakan sistem untuk mendeteksi pembayaran Anda secara otomatis. Setelah dibayar, akun VIP Anda akan <strong>langsung aktif</strong> tanpa perlu upload bukti transfer.
                     </div>
                   </div>
                 );

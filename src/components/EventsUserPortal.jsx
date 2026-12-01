@@ -3734,8 +3734,8 @@ onMouseLeave={(e) => {
                                     <span>Menunggu Pembayaran Otomatis...</span>
                                   </div>
                                 </div>
-                                <div style={{ fontSize: '0.74rem', color: '#475569', marginTop: '12px', lineHeight: '1.5', background: '#f8fafc', padding: '8px 12px', borderRadius: '8px' }}>
-                                  Setelah pembayaran berhasil, tiket Anda akan <strong>otomatis terkonfirmasi</strong> dalam beberapa detik tanpa perlu upload bukti transfer.
+                                <div style={{ fontSize: '0.74rem', color: '#475569', marginTop: '12px', lineHeight: '1.5', background: '#f8fafc', padding: '10px 12px', borderRadius: '8px', textAlign: 'left', border: '1px solid #e2e8f0' }}>
+                                  <strong>Catatan Verifikasi Otomatis:</strong> Nominal pada QRIS (termasuk kode unik jika ada) digunakan sistem untuk mengenali pembayaran Anda secara otomatis. Setelah dibayar, tiket Anda akan <strong>langsung aktif</strong> dalam beberapa detik tanpa perlu upload bukti transfer.
                                 </div>
                               </div>
                             ) : (
