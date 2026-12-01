@@ -421,7 +421,7 @@ export default function EventsUserPortal({
     const activeQris = getActiveQrisForAmount(qrisTotalAmount);
     const uid = currentUser?.id || currentUser?.uid || currentUser?.username;
     if (!activeQris || !uid) return;
-    const confId = `qris_tkt_${registeringEvent.id}_${uid}`;
+    const confId = `qris_tkt_${registeringEvent.id}_${uid}_${Date.now()}`;
     const newConf = {
       id: confId,
       userId: uid,
