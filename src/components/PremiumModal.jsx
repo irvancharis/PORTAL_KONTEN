@@ -1183,12 +1183,34 @@ export default function PremiumModal({
                       <img src={activeQris.qrImageUrl} alt="QRIS Dinamis" style={{ width: '210px', height: '210px', display: 'block', borderRadius: '8px' }} />
                       <div className="qris-scan-line" />
                     </div>
-                    <div style={{ marginTop: '12px', padding: '8px 12px', background: '#ffffff', borderRadius: '10px', border: '1px solid #bae6fd', display: 'inline-block' }}>
-                      <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Total Bayar (Termasuk Kode Unik +{qrisUniqueCode})</div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0369a1' }}>Rp {qrisTotalAmount.toLocaleString('id-ID')}</div>
+                    <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <div style={{ padding: '8px 12px', background: '#ffffff', borderRadius: '10px', border: '1px solid #bae6fd', display: 'inline-block' }}>
+                        <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Total Bayar (Termasuk Kode Unik +{qrisUniqueCode})</div>
+                        <div style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0369a1' }}>Rp {qrisTotalAmount.toLocaleString('id-ID')}</div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const res = await fetch(activeQris.qrImageUrl);
+                            const blob = await res.blob();
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = url;
+                            a.download = `QRIS-VIP-Rp${qrisTotalAmount}.png`;
+                            a.click();
+                            URL.revokeObjectURL(url);
+                          } catch {
+                            window.open(activeQris.qrImageUrl, '_blank');
+                          }
+                        }}
+                        style={{ padding: '8px 14px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.78rem', fontWeight: '700', cursor: 'pointer' }}
+                      >
+                        Simpan Gambar QRIS
+                      </button>
                     </div>
                     <div style={{ fontSize: '0.76rem', color: '#475569', marginTop: '10px', lineHeight: '1.5' }}>
-                      Scan QR di atas menggunakan <strong>DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal <strong>Rp {qrisTotalAmount.toLocaleString('id-ID')}</strong> sudah otomatis terisi.
+                      Setelah pembayaran berhasil, akun VIP Anda akan <strong>otomatis aktif</strong> dalam beberapa detik tanpa perlu upload bukti transfer.
                     </div>
                   </div>
                 );

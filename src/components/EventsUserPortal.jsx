@@ -3690,20 +3690,52 @@ onMouseLeave={(e) => {
 
                             {/* Kartu Rekening Tujuan Platform atau QRIS Dinamis */}
                             {activeQris ? (
-                              <div style={{ border: '1.5px solid #0284c7', borderRadius: '14px', padding: '18px', background: '#f0f9ff', textAlign: 'center' }}>
-                                <div style={{ fontSize: '0.78rem', fontWeight: '800', color: '#0369a1', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '12px' }}>
-                                  Pembayaran QRIS Dinamis
+                              <div style={{ border: '1px solid #cbd5e1', borderRadius: '16px', padding: '20px', background: '#ffffff', textAlign: 'center', boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '12px', marginBottom: '16px', borderBottom: '1px dashed #e2e8f0' }}>
+                                  <div style={{ textAlign: 'left' }}>
+                                    <span style={{ fontSize: '0.68rem', fontWeight: '800', color: '#0369a1', background: '#e0f2fe', padding: '2px 8px', borderRadius: '6px', letterSpacing: '0.5px' }}>QRIS DINAMIS</span>
+                                    <div style={{ fontSize: '0.85rem', fontWeight: '700', color: '#0f172a', marginTop: '4px' }}>ngonten.id Merchant</div>
+                                  </div>
+                                  <div style={{ textAlign: 'right' }}>
+                                    <div style={{ fontSize: '0.68rem', color: '#64748b' }}>Total Bayar</div>
+                                    <div style={{ fontSize: '1.1rem', fontWeight: '800', color: '#0f172a' }}>Rp {registeringEvent.ticketPrice.toLocaleString('id-ID')}</div>
+                                  </div>
                                 </div>
                                 <div className="qris-scan-frame" style={{ display: 'inline-block', padding: '12px', background: '#ffffff', borderRadius: '16px', border: '1.5px solid #bae6fd' }}>
                                   <img src={activeQris.qrImageUrl} alt="QRIS Dinamis" style={{ width: '210px', height: '210px', display: 'block', borderRadius: '8px' }} />
                                   <div className="qris-scan-line" />
                                 </div>
-                                <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '12px', lineHeight: '1.5' }}>
-                                  Scan QR di atas menggunakan <strong>DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal <strong>Rp {registeringEvent.ticketPrice.toLocaleString('id-ID')}</strong> sudah otomatis terisi.
+                                <div style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '10px', fontWeight: '600' }}>
+                                  DANA • GoPay • OVO • ShopeePay • Mobile Banking
                                 </div>
-                                <div style={{ marginTop: '12px', padding: '10px 14px', background: '#ffffff', border: '1px solid #bae6fd', borderRadius: '10px', color: '#0369a1', fontSize: '0.8rem', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                                  <RefreshCw size={14} className="animate-spin" />
-                                  <span>Menunggu Pembayaran Otomatis...</span>
+                                <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                  <button
+                                    type="button"
+                                    onClick={async () => {
+                                      try {
+                                        const res = await fetch(activeQris.qrImageUrl);
+                                        const blob = await res.blob();
+                                        const url = URL.createObjectURL(blob);
+                                        const a = document.createElement('a');
+                                        a.href = url;
+                                        a.download = `QRIS-Tiket-Rp${registeringEvent.ticketPrice}.png`;
+                                        a.click();
+                                        URL.revokeObjectURL(url);
+                                      } catch {
+                                        window.open(activeQris.qrImageUrl, '_blank');
+                                      }
+                                    }}
+                                    style={{ padding: '8px 14px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#f8fafc', color: '#0f172a', fontSize: '0.78rem', fontWeight: '700', cursor: 'pointer' }}
+                                  >
+                                    Simpan Gambar QRIS
+                                  </button>
+                                  <div style={{ padding: '8px 14px', background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '10px', color: '#0369a1', fontSize: '0.78rem', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                    <RefreshCw size={14} className="animate-spin" />
+                                    <span>Menunggu Pembayaran Otomatis...</span>
+                                  </div>
+                                </div>
+                                <div style={{ fontSize: '0.74rem', color: '#475569', marginTop: '12px', lineHeight: '1.5', background: '#f8fafc', padding: '8px 12px', borderRadius: '8px' }}>
+                                  Setelah pembayaran berhasil, tiket Anda akan <strong>otomatis terkonfirmasi</strong> dalam beberapa detik tanpa perlu upload bukti transfer.
                                 </div>
                               </div>
                             ) : (
