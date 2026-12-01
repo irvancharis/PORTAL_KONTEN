@@ -34,7 +34,8 @@ export default function PremiumModal({
   const [isVerifying, setIsVerifying] = useState(false);
   const [isInitiating, setIsInitiating] = useState(false);
   const [duitkuData, setDuitkuData] = useState(null);
-  const [timeLeft, setTimeLeft] = useState(900); // 15 menit
+  const [timeLeft, setTimeLeft] = useState(900);
+  const [autoQrisConfId, setAutoQrisConfId] = useState(null); // 15 menit
 
   // Manual payment state
   const [senderName, setSenderName] = useState('');
@@ -81,6 +82,51 @@ export default function PremiumModal({
     }
     return () => clearInterval(timer);
   }, [step, timeLeft]);
+
+  // Auto-create pending confirmation for QRIS Dinamis & listen for webhook approval
+  useEffect(() => {
+    if (!isOpen) {
+      setAutoQrisConfId(null);
+      return;
+    }
+    if (step !== 'manual' || !currentUser?.id) return;
+    const numericAmount = parseInt(String(currentPlan?.price || '0').replace(/\D/g, ''), 10) || 0;
+    const qrisTotalAmount = numericAmount + qrisUniqueCode;
+    const activeQris = getActiveQrisForAmount(qrisTotalAmount);
+    if (!activeQris || autoQrisConfId) return;
+
+    const newId = `qris_${currentUser.id}_${Date.now()}`;
+    setAutoQrisConfId(newId);
+    const newConf = {
+      id: newId,
+      userId: currentUser.id,
+      username: currentUser.username || '',
+      fullName: currentUser.fullName || currentUser.name || currentUser.username || '',
+      email: currentUser.email || '',
+      amount: qrisTotalAmount,
+      baseAmount: numericAmount,
+      uniqueCode: qrisUniqueCode,
+      plan: billingCycle,
+      targetRole: 'vip',
+      method: 'qris_dinamis',
+      status: 'pending',
+      createdAt: new Date().toISOString()
+    };
+    setDoc(doc(db, 'confirmations', newId), newConf).catch(() => {});
+    if (setConfirmations) {
+      setConfirmations(prev => [newConf, ...(prev || [])]);
+    }
+  }, [isOpen, step, currentUser?.id, qrisUniqueCode, billingCycle]);
+
+  useEffect(() => {
+    if (!isOpen || !autoQrisConfId) return;
+    const unsub = onSnapshot(doc(db, 'confirmations', autoQrisConfId), (snap) => {
+      if (snap.exists() && snap.data().status === 'approved') {
+        setStep('success');
+      }
+    });
+    return () => unsub();
+  }, [isOpen, autoQrisConfId]);
 
   // Parse harga dari input Admin Panel (contoh: "5000", "Rp 5.000", "Rp 29.000 / Bulan")
   const parsedMonthlyPrice = (() => {
@@ -1471,39 +1517,61 @@ export default function PremiumModal({
                 <span style={{ color: '#0f172a', fontWeight: '700' }}>Batal</span>
               </button>
 
-              <button
-                type="submit"
-                disabled={isSubmittingManual}
-                className="btn-submit-konfirmasi"
-                style={{
-                  flex: 2,
-                  padding: '13px 18px',
-                  backgroundColor: '#0f172a',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '10px',
-                  fontSize: '0.92rem',
-                  fontWeight: '700',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  boxShadow: '0 4px 12px rgba(15, 23, 42, 0.25)'
-                }}
-              >
-                {isSubmittingManual ? (
-                  <>
-                    <RefreshCw size={16} className="animate-spin" color="#ffffff" style={{ color: '#ffffff' }} />
-                    <span style={{ color: '#ffffff', fontWeight: '700' }}>Mengirim Bukti...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send size={16} color="#ffffff" style={{ color: '#ffffff' }} />
-                    <span style={{ color: '#ffffff', fontWeight: '700' }}>Kirim Konfirmasi Bayar</span>
-                  </>
-                )}
-              </button>
+              {getActiveQrisForAmount((parseInt(String(currentPlan.price || '0').replace(/\D/g, ''), 10) || 0) + qrisUniqueCode) ? (
+                <div
+                  style={{
+                    flex: 2,
+                    padding: '13px 16px',
+                    backgroundColor: '#f0f9ff',
+                    color: '#0369a1',
+                    border: '1px solid #bae6fd',
+                    borderRadius: '10px',
+                    fontSize: '0.84rem',
+                    fontWeight: '700',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px'
+                  }}
+                >
+                  <RefreshCw size={15} className="animate-spin" />
+                  <span>Menunggu Pembayaran Otomatis...</span>
+                </div>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={isSubmittingManual}
+                  className="btn-submit-konfirmasi"
+                  style={{
+                    flex: 2,
+                    padding: '13px 18px',
+                    backgroundColor: '#0f172a',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '10px',
+                    fontSize: '0.92rem',
+                    fontWeight: '700',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    boxShadow: '0 4px 12px rgba(15, 23, 42, 0.25)'
+                  }}
+                >
+                  {isSubmittingManual ? (
+                    <>
+                      <RefreshCw size={16} className="animate-spin" color="#ffffff" style={{ color: '#ffffff' }} />
+                      <span style={{ color: '#ffffff', fontWeight: '700' }}>Mengirim Bukti...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={16} color="#ffffff" style={{ color: '#ffffff' }} />
+                      <span style={{ color: '#ffffff', fontWeight: '700' }}>Kirim Konfirmasi Bayar</span>
+                    </>
+                  )}
+                </button>
+              )}
             </div>
           </form>
         )}
