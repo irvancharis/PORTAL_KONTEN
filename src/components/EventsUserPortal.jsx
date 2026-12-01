@@ -2742,7 +2742,7 @@ export default function EventsUserPortal({
           </div>
 
           {/* User Portal Tabs */}
-          {currentUser && (currentUser.role === 'user' || currentUser.role === 'panitia' || currentUser.role === 'superadmin' || currentUser.role === 'staf') && (
+          {currentUser && (
             <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', borderBottom: '1px solid var(--border-color)', paddingBottom: '8px', overflowX: 'auto', width: '100%' }}>
               <button
                 onClick={() => changePortalTab('events')}
