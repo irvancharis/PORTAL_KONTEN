@@ -50,8 +50,16 @@ export async function savePaymentMethodConfig(activeMethod, qrisList) {
   }
 }
 
-export function generateQrisUniqueCode() {
-  return Math.floor(101 + Math.random() * 898);
+export function generateQrisUniqueCode(usedCodes = []) {
+  const usedSet = new Set(Array.isArray(usedCodes) ? usedCodes.map(Number) : []);
+  const available = [];
+  for (let i = 1; i <= 99; i++) {
+    if (!usedSet.has(i)) available.push(i);
+  }
+  if (available.length > 0) {
+    return available[Math.floor(Math.random() * available.length)];
+  }
+  return Math.floor(1 + Math.random() * 99);
 }
 
 export function getActiveQrisForAmount(amount) {

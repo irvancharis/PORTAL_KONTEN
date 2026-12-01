@@ -412,12 +412,14 @@ export default function EventsUserPortal({
   eventTicketFeePercent = 5
 }) {
   const [registeringEvent, setRegisteringEvent] = useState(null); // Event model open for register
+  const [ticketQrisUniqueCode, setTicketQrisUniqueCode] = useState(() => generateQrisUniqueCode());
   const [regionalMismatchNotice, setRegionalMismatchNotice] = useState(null);
 
   useEffect(() => {
     if (!registeringEvent || !registeringEvent.ticketPrice || registeringEvent.ticketPrice <= 0) return;
-    const qrisUniqueCode = (parseInt(String(registeringEvent?.id || '').replace(/\D/g, '').slice(-3), 10) % 898) + 101;
-    const qrisTotalAmount = (registeringEvent.ticketPrice || 0) + qrisUniqueCode;
+    const code = generateQrisUniqueCode();
+    setTicketQrisUniqueCode(code);
+    const qrisTotalAmount = (registeringEvent.ticketPrice || 0) + code;
     const activeQris = getActiveQrisForAmount(qrisTotalAmount);
     const uid = currentUser?.id || currentUser?.uid || currentUser?.username;
     if (!activeQris || !uid) return;
@@ -3668,7 +3670,7 @@ onMouseLeave={(e) => {
                               branch: 'KCU Malang'
                             };
                         const cleanAcc = (primaryBank.accountNumber || '').replace(/\D/g, '');
-                        const qrisUniqueCode = (parseInt(String(registeringEvent?.id || '').replace(/\D/g, '').slice(-3), 10) % 898) + 101;
+                        const qrisUniqueCode = ticketQrisUniqueCode;
                         const qrisTotalAmount = (registeringEvent.ticketPrice || 0) + qrisUniqueCode;
                         const activeQris = getActiveQrisForAmount(qrisTotalAmount);
 
