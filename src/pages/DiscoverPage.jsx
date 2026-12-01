@@ -586,6 +586,9 @@ export default function DiscoverPage({
                                 )}
                                 <div className="split-card-info" style={{ minWidth: 0 }}>
                                   <span className="split-card-name">{evt.title}</span>
+                                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                                    oleh <strong style={{ color: 'var(--text-primary)' }}>{evt.organizerName || evt.creatorName || evt.creator || 'Penyelenggara'}</strong>
+                                  </div>
                                   <span className="split-card-meta" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px', marginTop: '8px' }}>
                                     {evt.campaignBudget > 0 && (
                                       <span style={{ display: 'flex', alignItems: 'center', color: 'var(--text-primary)', fontWeight: '800', fontSize: '1.05rem' }}>
@@ -609,7 +612,7 @@ export default function DiscoverPage({
                                   </span>
                                 </div>
                               </div>
-                              <span className="split-card-link-text">Lihat Detail →</span>
+                              <span className="split-card-link-text" style={{ alignSelf: 'flex-end' }}>Lihat Detail →</span>
                             </div>
                           );
                         })
@@ -735,7 +738,14 @@ export default function DiscoverPage({
                                 )}
                                 <div className="split-card-info" style={{ minWidth: 0 }}>
                                   <span className="split-card-name">{evt.title}</span>
+                                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                                    oleh <strong style={{ color: 'var(--text-primary)' }}>{evt.organizerName || evt.creatorName || evt.creator || 'Penyelenggara'}</strong>
+                                  </div>
                                   <span className="split-card-meta" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px', marginTop: '8px' }}>
+                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                                      <MapPin size={13} style={{ marginRight: '6px', opacity: 0.7 }} />
+                                      <span>Area: {evt.areaMode === 'regional' && evt.areaRegional ? evt.areaRegional : 'Nasional (Semua Area)'}</span>
+                                    </span>
                                     <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: '0.78rem', color: '#0f172a', background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '2px 10px', borderRadius: '999px', fontWeight: '700' }}>
                                       Total Hadiah: Rp {(evt.campaignBudget || 0).toLocaleString('id-ID')}
                                     </span>
@@ -746,7 +756,7 @@ export default function DiscoverPage({
                                   </span>
                                 </div>
                               </div>
-                              <span className="split-card-link-text">Lihat Detail →</span>
+                              <span className="split-card-link-text" style={{ alignSelf: 'flex-end' }}>Lihat Detail →</span>
                             </div>
                           );
                         })
