@@ -89,17 +89,18 @@ export default function PremiumModal({
       setAutoQrisConfId(null);
       return;
     }
-    if (step !== 'manual' || !currentUser?.id) return;
+    const uid = currentUser?.id || currentUser?.uid || currentUser?.username;
+    if (step !== 'manual' || !uid) return;
     const numericAmount = parseInt(String(currentPlan?.price || '0').replace(/\D/g, ''), 10) || 0;
     const qrisTotalAmount = numericAmount + qrisUniqueCode;
     const activeQris = getActiveQrisForAmount(qrisTotalAmount);
     if (!activeQris || autoQrisConfId) return;
 
-    const newId = `qris_${currentUser.id}_${Date.now()}`;
+    const newId = `qris_${uid}_${Date.now()}`;
     setAutoQrisConfId(newId);
     const newConf = {
       id: newId,
-      userId: currentUser.id,
+      userId: uid,
       username: currentUser.username || '',
       fullName: currentUser.fullName || currentUser.name || currentUser.username || '',
       email: currentUser.email || '',
@@ -116,7 +117,7 @@ export default function PremiumModal({
     if (setConfirmations) {
       setConfirmations(prev => [newConf, ...(prev || [])]);
     }
-  }, [isOpen, step, currentUser?.id, qrisUniqueCode, billingCycle]);
+  }, [isOpen, step, currentUser?.id, currentUser?.uid, currentUser?.username, qrisUniqueCode, billingCycle]);
 
   useEffect(() => {
     if (!isOpen || !autoQrisConfId) return;
