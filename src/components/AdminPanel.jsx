@@ -4509,7 +4509,7 @@ export default function AdminPanel({
                     <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-primary)', fontSize: '0.92rem', fontWeight: '600' }}>Deskripsi Event & Ketentuan Singkat</label>
                     <textarea rows="3" required value={eventDescription} onChange={(e) => setEventDescription(e.target.value)} placeholder="Tuliskan ketentuan pendaftaran, kriteria penilaian, dan hadiah..." style={{ width: '100%', padding: '12px 14px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'white', fontFamily: 'inherit', fontSize: '0.9rem', outline: 'none' }}></textarea>
                   </div>
-                  {eventBudgetMode !== 'submit' && (
+                  {eventType !== 'regular' && eventBudgetMode !== 'submit' && (
                     <div className="form-group">
                       <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-primary)', fontSize: '0.92rem', fontWeight: '600' }}>Petunjuk Teknis (Juknis) / Guideline Dinamis</label>
                       <textarea rows="5" required={eventBudgetMode !== 'submit' && !eventJuknisSourceName1 && !eventJuknisBrandName && !eventJuknisDos} value={eventJuknis} onChange={(e) => setEventJuknis(e.target.value)} placeholder="Tulis panduan teknis lengkap (misal: ketentuan hashtag sosmed, jumlah views target, tata cara penulisan tautan, kriteria penjurian)..." style={{ width: '100%', padding: '12px 14px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'white', fontFamily: 'inherit', fontSize: '0.9rem', outline: 'none' }}></textarea>
@@ -4517,7 +4517,7 @@ export default function AdminPanel({
                   )}
 
                   {/* Structured Technical Guidelines Card */}
-                  <div style={{ marginTop: '20px', padding: '16px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-color)', borderRadius: '12px', marginBottom: '16px' }}>
+                  <div style={{ display: eventType === 'regular' ? 'none' : 'block', marginTop: '20px', padding: '16px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-color)', borderRadius: '12px', marginBottom: '16px' }}>
                     <h4 style={{ color: 'white', fontSize: '0.95rem', fontWeight: 'bold', marginBottom: '14px', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '8px' }}>
                       Panduan Juknis Terstruktur (Opsional)
                     </h4>
