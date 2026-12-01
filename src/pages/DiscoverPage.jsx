@@ -595,7 +595,7 @@ export default function DiscoverPage({
                                     )}
                                     <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                                       <MapPin size={13} style={{ marginRight: '6px', opacity: 0.7 }} />
-                                      <span>Lokasi: {evt.location || 'Online'}</span>
+                                      <span>Lokasi: {evt.location || (evt.areaMode === 'regional' && evt.areaRegional ? evt.areaRegional : 'Online')}</span>
                                     </span>
                                     {evt.ticketPrice > 0 && (
                                       <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: '0.78rem', color: '#059669', background: '#ecfdf5', border: '1px solid #a7f3d0', padding: '2px 10px', borderRadius: '999px', fontWeight: '700' }}>
