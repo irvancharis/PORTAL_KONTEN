@@ -1196,12 +1196,7 @@ export default function EventsUserPortal({
   const handleCreateEventClick = () => {
     if (!currentUser) {
       onLoginClick('register', 'panitia', true);
-    } else if (
-      currentUser.role === 'panitia' ||
-      currentUser.role === 'user' ||
-      currentUser.role === 'staf' ||
-      currentUser.role === 'superadmin'
-    ) {
+    } else {
       // Check profile completeness before creating event
       const matchedUser = users.find(u => (u.id && currentUser?.id && u.id === currentUser.id) || u.username?.toLowerCase() === currentUser.username?.toLowerCase()) || {};
       const activeUser = { ...matchedUser, ...currentUser };
@@ -1214,8 +1209,6 @@ export default function EventsUserPortal({
 
       changePortalTab('manage');
       setAutoOpenForm(true);
-    } else {
-      setShowRoleWarning(true);
     }
   };
 
