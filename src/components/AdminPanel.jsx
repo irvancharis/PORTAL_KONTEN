@@ -668,6 +668,40 @@ export default function AdminPanel({
   const [eventPrize3, setEventPrize3] = useState(500000);
   const [editingEventId, setEditingEventId] = useState(null);
   const [depositingEvent, setDepositingEvent] = useState(null);
+  const [campaignPaySuccessModal, setCampaignPaySuccessModal] = useState(null);
+
+  useEffect(() => {
+    if (!depositingEvent) return;
+    const totalPayAmt = depositingEvent.totalPayment ?? ((depositingEvent.campaignBudget || 0) + (depositingEvent.adminFee || 0));
+    const activeQris = getActiveQrisForAmount(totalPayAmt);
+    if (!activeQris || totalPayAmt <= 0) return;
+    const confId = `qris_evt_${depositingEvent.id}_${Date.now()}`;
+    const newConf = {
+      id: confId,
+      userId: currentUser?.id || currentUser?.uid || currentUser?.username || '',
+      username: currentUser?.username || '',
+      email: currentUser?.email || '',
+      amount: totalPayAmt,
+      isEventPayment: true,
+      targetId: depositingEvent.id,
+      method: 'qris_dinamis',
+      status: 'pending',
+      createdAt: new Date().toISOString()
+    };
+    setDoc(doc(db, 'confirmations', confId), newConf, { merge: true }).catch(() => {});
+    const unsub = onSnapshot(doc(db, 'confirmations', confId), (snap) => {
+      if (snap.exists() && snap.data().status === 'approved') {
+        const evtTitle = depositingEvent.title;
+        const evtId = depositingEvent.id;
+        if (typeof handleSetEvents === 'function' && Array.isArray(events)) {
+          handleSetEvents(events.map(ev => ev.id === evtId ? { ...ev, paymentStatus: 'paid' } : ev));
+        }
+        setDepositingEvent(null);
+        setCampaignPaySuccessModal({ eventTitle: evtTitle, paidAmount: totalPayAmt });
+      }
+    });
+    return () => unsub();
+  }, [depositingEvent?.id]);
   const [verifyingEvent, setVerifyingEvent] = useState(null);
   const [previewingEvent, setPreviewingEvent] = useState(null);
   const [eventTicketPrice, setEventTicketPrice] = useState(0);
@@ -9836,6 +9870,40 @@ export default function AdminPanel({
                 </div>
               );
             })()}
+            {campaignPaySuccessModal && createPortal(
+              <div
+                className="modal-overlay"
+                onClick={() => setCampaignPaySuccessModal(null)}
+                style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(4px)', zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ width: '100%', maxWidth: '420px', background: '#ffffff', borderRadius: '20px', border: '1px solid #e2e8f0', boxShadow: '0 24px 50px rgba(15, 23, 42, 0.22)', padding: '28px 24px', textAlign: 'center' }}
+                >
+                  <div className="success-pop-in" style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#10b981', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px auto', boxShadow: '0 10px 24px rgba(16, 185, 129, 0.28)' }}>
+                    <CheckCircle2 size={32} />
+                  </div>
+                  <h3 style={{ margin: '0 0 6px 0', fontSize: '1.2rem', fontWeight: '800', color: '#0f172a' }}>
+                    Pembayaran Campaign Berhasil!
+                  </h3>
+                  <p style={{ margin: '0 0 14px 0', fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
+                    Campaign <strong>{campaignPaySuccessModal.eventTitle}</strong> telah terkonfirmasi otomatis dan kini sudah aktif.
+                  </p>
+                  <div style={{ padding: '10px 14px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', fontSize: '0.8rem', color: '#0f172a', marginBottom: '18px', display: 'flex', justifyContent: 'space-between' }}>
+                    <span style={{ color: '#64748b' }}>Total Dibayar</span>
+                    <strong>Rp {Number(campaignPaySuccessModal.paidAmount || 0).toLocaleString('id-ID')}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setCampaignPaySuccessModal(null)}
+                    style={{ width: '100%', padding: '12px 18px', borderRadius: '12px', border: 'none', background: '#0f172a', color: '#ffffff', fontWeight: '700', fontSize: '0.9rem', cursor: 'pointer' }}
+                  >
+                    Selesai & Kelola Campaign
+                  </button>
+                </div>
+              </div>,
+              document.body
+            )}
             {detailUserModal && createPortal(
               <div className="modal-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(4px)', zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
                 <div style={{ width: '100%', maxWidth: '580px', padding: '24px', borderRadius: '18px', background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 20px 50px rgba(15, 23, 42, 0.2)', maxHeight: '90vh', overflowY: 'auto' }}>
