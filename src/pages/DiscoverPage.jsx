@@ -598,18 +598,18 @@ export default function DiscoverPage({
                                       <span>Lokasi: {evt.location || 'Online'}</span>
                                     </span>
                                     {evt.ticketPrice > 0 && (
-                                      <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.82rem', color: '#059669', fontWeight: '700' }}>
-                                        <span>Harga Tiket: Rp {Number(evt.ticketPrice).toLocaleString('id-ID')}</span>
+                                      <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: '0.78rem', color: '#059669', background: '#ecfdf5', border: '1px solid #a7f3d0', padding: '2px 10px', borderRadius: '999px', fontWeight: '700' }}>
+                                        Harga Tiket: Rp {Number(evt.ticketPrice).toLocaleString('id-ID')}
                                       </span>
                                     )}
-                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: '700' }}>
-                                      <Clock size={13} style={{ marginRight: '6px', opacity: 0.9, color: 'var(--text-primary)' }} />
-                                      <span>Waktu Pelaksanaan: {(evt.deadline || evt.date) ? new Date(evt.deadline || evt.date).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Belum ditentukan'}</span>
+                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+                                      <Clock size={13} style={{ marginRight: '6px', opacity: 0.8 }} />
+                                      <span>{(evt.deadline || evt.date) ? new Date(evt.deadline || evt.date).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Belum ditentukan'}</span>
                                     </span>
                                   </span>
                                 </div>
                               </div>
-                              <span className="split-card-link-text">Lihat Event →</span>
+                              <span className="split-card-link-text">Lihat Detail →</span>
                             </div>
                           );
                         })
@@ -736,18 +736,17 @@ export default function DiscoverPage({
                                 <div className="split-card-info" style={{ minWidth: 0 }}>
                                   <span className="split-card-name">{evt.title}</span>
                                   <span className="split-card-meta" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px', marginTop: '8px' }}>
-                                    <span style={{ display: 'flex', alignItems: 'center', color: 'var(--text-primary)', fontWeight: '800', fontSize: '1.05rem' }}>
-                                      <DollarSign size={15} style={{ marginRight: '2px', opacity: 0.9 }} />
-                                      <span>Rp {(evt.campaignBudget || 0).toLocaleString('id-ID')}</span>
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: '0.78rem', color: '#0f172a', background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '2px 10px', borderRadius: '999px', fontWeight: '700' }}>
+                                      Total Hadiah: Rp {(evt.campaignBudget || 0).toLocaleString('id-ID')}
                                     </span>
-                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: '700' }}>
-                                      <Clock size={13} style={{ marginRight: '5px', opacity: 0.9, color: 'var(--text-primary)' }} />
-                                      <span>Waktu Pelaksanaan: {evt.deadline ? new Date(evt.deadline).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Tidak ada batas waktu'}</span>
+                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+                                      <Clock size={13} style={{ marginRight: '6px', opacity: 0.8 }} />
+                                      <span>{evt.deadline ? new Date(evt.deadline).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Tanpa batas waktu'}</span>
                                     </span>
                                   </span>
                                 </div>
                               </div>
-                              <span className="split-card-link-text">Lebih Detail →</span>
+                              <span className="split-card-link-text">Lihat Detail →</span>
                             </div>
                           );
                         })
