@@ -90,16 +90,16 @@ export default function PremiumModal({
       return;
     }
     const uid = currentUser?.id || currentUser?.uid || currentUser?.username;
-    if (step !== 'manual' || !uid) return;
+    if (step !== 'manual' || !uid || !qrisUniqueCode) return;
     const numericAmount = parseInt(String(currentPlan?.price || '0').replace(/\D/g, ''), 10) || 0;
     const qrisTotalAmount = numericAmount + qrisUniqueCode;
     const activeQris = getActiveQrisForAmount(qrisTotalAmount);
-    if (!activeQris || autoQrisConfId) return;
+    if (!activeQris) return;
 
-    const newId = `qris_${uid}_${Date.now()}`;
-    setAutoQrisConfId(newId);
+    const confId = autoQrisConfId || `qris_${uid}_${Date.now()}`;
+    if (!autoQrisConfId) setAutoQrisConfId(confId);
     const newConf = {
-      id: newId,
+      id: confId,
       userId: uid,
       username: currentUser.username || '',
       fullName: currentUser.fullName || currentUser.name || currentUser.username || '',
@@ -113,8 +113,10 @@ export default function PremiumModal({
       status: 'pending',
       createdAt: new Date().toISOString()
     };
-    setDoc(doc(db, 'confirmations', newId), newConf).catch(() => {});
-    if (setConfirmations) {
+    setDoc(doc(db, 'confirmations', confId), newConf, { merge: true }).catch((err) => {
+      console.error('[QRIS] Gagal membuat pending confirmation:', err);
+    });
+    if (!autoQrisConfId && setConfirmations) {
       setConfirmations(prev => [newConf, ...(prev || [])]);
     }
   }, [isOpen, step, currentUser?.id, currentUser?.uid, currentUser?.username, qrisUniqueCode, billingCycle]);
