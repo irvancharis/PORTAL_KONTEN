@@ -113,9 +113,11 @@ export default function PremiumModal({
       status: 'pending',
       createdAt: new Date().toISOString()
     };
-    setDoc(doc(db, 'confirmations', confId), newConf, { merge: true }).catch((err) => {
-      console.error('[QRIS] Gagal membuat pending confirmation:', err);
-    });
+    setDoc(doc(db, 'confirmations', confId), newConf, { merge: true })
+      .then(() => console.log('[QRIS] Pending confirmation saved:', confId, 'amount:', qrisTotalAmount))
+      .catch((err) => {
+        console.error('[QRIS] Gagal membuat pending confirmation:', err);
+      });
     if (!autoQrisConfId && setConfirmations) {
       setConfirmations(prev => [newConf, ...(prev || [])]);
     }
@@ -124,6 +126,7 @@ export default function PremiumModal({
   useEffect(() => {
     if (!isOpen || !autoQrisConfId) return;
     const unsub = onSnapshot(doc(db, 'confirmations', autoQrisConfId), (snap) => {
+      console.log('[QRIS] Snapshot update:', autoQrisConfId, snap.exists(), snap.data()?.status);
       if (snap.exists() && snap.data().status === 'approved') {
         setStep('success');
       }
