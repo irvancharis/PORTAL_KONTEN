@@ -3694,8 +3694,9 @@ onMouseLeave={(e) => {
                                 <div style={{ fontSize: '0.78rem', fontWeight: '800', color: '#0369a1', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '12px' }}>
                                   Pembayaran QRIS Dinamis
                                 </div>
-                                <div style={{ display: 'inline-block', padding: '10px', background: '#ffffff', borderRadius: '12px', border: '1px solid #bae6fd', boxShadow: '0 4px 12px rgba(2, 132, 199, 0.1)' }}>
-                                  <img src={activeQris.qrImageUrl} alt="QRIS Dinamis" style={{ width: '210px', height: '210px', display: 'block' }} />
+                                <div className="qris-scan-frame" style={{ display: 'inline-block', padding: '12px', background: '#ffffff', borderRadius: '16px', border: '1.5px solid #bae6fd' }}>
+                                  <img src={activeQris.qrImageUrl} alt="QRIS Dinamis" style={{ width: '210px', height: '210px', display: 'block', borderRadius: '8px' }} />
+                                  <div className="qris-scan-line" />
                                 </div>
                                 <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '12px', lineHeight: '1.5' }}>
                                   Scan QR di atas menggunakan <strong>DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal <strong>Rp {registeringEvent.ticketPrice.toLocaleString('id-ID')}</strong> sudah otomatis terisi.
@@ -3840,6 +3841,7 @@ onMouseLeave={(e) => {
                           const pCheck = checkUserProfileComplete(userProfile);
                           const hasIncompleteProfile = !pCheck.isComplete;
                           const isQrisActive = Boolean(getActiveQrisForAmount(registeringEvent.ticketPrice));
+                          if (isQrisActive) return null;
                           const needsProof = !isQrisActive && registeringEvent.ticketPrice > 0 && (!ticketSenderName.trim() || !ticketReceiptFile);
                           const isDisabled = hasIncompleteProfile || needsProof;
                           return (
