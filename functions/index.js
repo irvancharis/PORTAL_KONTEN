@@ -213,9 +213,9 @@ exports.qrisNotificationWebhook = onRequest({ cors: true }, async (req, res) => 
     const expectedSecret = process.env.QRIS_WEBHOOK_SECRET || 'ngonten-qris-2026';
     const providedSecret = req.headers['x-webhook-secret'] || body.secret || req.query.secret;
     if (providedSecret && providedSecret !== expectedSecret) return res.status(401).json({ error: 'Invalid webhook secret' });
-    let amount = Number(body.amount) || 0;
+    let amount = Number(body.amount || body.nominal || body.parsed_amount || body.total || body.value) || 0;
     if (!amount) {
-      const rawText = [body.title, body.text, body.message].filter(Boolean).join(' ');
+      const rawText = [body.title, body.text, body.message, body.content, body.body, body.big_text, body.bigText, JSON.stringify(body)].filter(Boolean).join(' ');
       const match = rawText.match(/Rp\s?([\d.,]+)/i);
       if (match && match[1]) amount = parseInt(match[1].replace(/[.,]/g, ''), 10) || 0;
     }
