@@ -413,6 +413,7 @@ export default function EventsUserPortal({
 }) {
   const [registeringEvent, setRegisteringEvent] = useState(null); // Event model open for register
   const [ticketQrisUniqueCode, setTicketQrisUniqueCode] = useState(() => generateQrisUniqueCode());
+  const [ticketSuccessModal, setTicketSuccessModal] = useState(null);
   const [regionalMismatchNotice, setRegionalMismatchNotice] = useState(null);
 
   useEffect(() => {
@@ -462,8 +463,9 @@ export default function EventsUserPortal({
             return exists ? (prev || []).map(p => p.id === participantId ? { ...p, ...newPart } : p) : [newPart, ...(prev || [])];
           });
         }
+        const evtTitle = registeringEvent.title;
         setRegisteringEvent(null);
-        alert('Pembayaran berhasil! Tiket Anda sudah aktif dan siap digunakan.');
+        setTicketSuccessModal({ eventTitle: evtTitle, paidAmount: qrisTotalAmount });
       }
     });
     return () => unsub();
@@ -5200,6 +5202,59 @@ onMouseLeave={(e) => {
                 Batal
               </button>
             </div>
+          </div>
+        </div>,
+        document.body
+      )}
+      {ticketSuccessModal && createPortal(
+        <div
+          className="modal-overlay"
+          onClick={() => setTicketSuccessModal(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.55)',
+            backdropFilter: 'blur(4px)',
+            zIndex: 99999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '420px',
+              background: '#ffffff',
+              borderRadius: '20px',
+              border: '1px solid #e2e8f0',
+              boxShadow: '0 24px 50px rgba(15, 23, 42, 0.22)',
+              padding: '28px 24px',
+              textAlign: 'center'
+            }}
+          >
+            <div className="success-pop-in" style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#10b981', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px auto', boxShadow: '0 10px 24px rgba(16, 185, 129, 0.28)' }}>
+              <CheckCircle2 size={32} />
+            </div>
+            <h3 style={{ margin: '0 0 6px 0', fontSize: '1.2rem', fontWeight: '800', color: '#0f172a' }}>
+              Pembayaran Berhasil!
+            </h3>
+            <p style={{ margin: '0 0 14px 0', fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
+              Tiket untuk <strong>{ticketSuccessModal.eventTitle}</strong> telah terkonfirmasi otomatis dan kini sudah aktif.
+            </p>
+            <div style={{ padding: '10px 14px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', fontSize: '0.8rem', color: '#0f172a', marginBottom: '18px', display: 'flex', justifyContent: 'space-between' }}>
+              <span style={{ color: '#64748b' }}>Total Dibayar</span>
+              <strong>Rp {Number(ticketSuccessModal.paidAmount || 0).toLocaleString('id-ID')}</strong>
+            </div>
+            <button
+              type="button"
+              onClick={() => setTicketSuccessModal(null)}
+              style={{ width: '100%', padding: '12px 18px', borderRadius: '12px', border: 'none', background: '#0f172a', color: '#ffffff', fontWeight: '700', fontSize: '0.9rem', cursor: 'pointer' }}
+            >
+              Lihat Tiket Saya
+            </button>
           </div>
         </div>,
         document.body
