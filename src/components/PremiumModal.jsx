@@ -129,7 +129,12 @@ export default function PremiumModal({
     const unsub = onSnapshot(doc(db, 'confirmations', autoQrisConfId), (snap) => {
       console.log('[QRIS] Snapshot update:', autoQrisConfId, snap.exists(), snap.data()?.status);
       if (snap.exists() && snap.data().status === 'approved') {
-        if (onUpgradeSuccess) onUpgradeSuccess(billingCycle);
+        const expiresAt = new Date(Date.now() + (currentPlan?.durationDays || 30) * 24 * 60 * 60 * 1000).toISOString();
+        const updatedUser = { ...currentUser, role: 'premium', isPremium: true, premiumExpiresAt: expiresAt };
+        if (setCurrentUser) setCurrentUser(updatedUser);
+        if (handleSetUsers && Array.isArray(users)) {
+          handleSetUsers(users.map(u => (u.id === currentUser?.id || u.username === currentUser?.username) ? { ...u, ...updatedUser } : u));
+        }
         setStep('success');
       }
     });
