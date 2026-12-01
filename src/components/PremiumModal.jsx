@@ -535,14 +535,14 @@ export default function PremiumModal({
             {step === 'select_method' && 'Metode Pembayaran'}
             {step === 'pay_screen' && 'Selesaikan Pembayaran'}
             {step === 'manual_pay' && 'Transfer Bank Resmi'}
-            {step === 'success' && 'Konfirmasi Terkirim!'}
+            {step === 'success' && (autoQrisConfId ? 'Pembayaran Berhasil!' : 'Konfirmasi Terkirim!')}
           </h2>
           <p className="desc-text" style={{ fontSize: '0.84rem', margin: 0, color: '#64748b' }}>
             {step === 'select_plan' && 'Tingkatkan akun ke User Premium untuk akses penuh ekosistem ngonten.id.'}
             {step === 'select_method' && 'Pilih metode pembayaran instan dan terenkripsi.'}
             {step === 'pay_screen' && 'Scan QRIS atau transfer ke nomor VA di bawah untuk aktivasi instan.'}
             {step === 'manual_pay' && 'Silakan transfer sesuai total tagihan ke salah satu rekening resmi di bawah ini.'}
-            {step === 'success' && 'Bukti transfer berhasil dikirim. Admin akan segera memverifikasi akun Anda.'}
+            {step === 'success' && (autoQrisConfId ? 'Pembayaran QRIS terverifikasi otomatis. Akun VIP/Premium Anda kini aktif!' : 'Bukti transfer berhasil dikirim. Admin akan segera memverifikasi akun Anda.')}
           </p>
         </div>
 
@@ -1597,17 +1597,17 @@ export default function PremiumModal({
               justifyContent: 'center',
               margin: '0 auto 16px auto'
             }}>
-              {paymentGatewayMode === 'manual' ? <Check size={32} color="#ffffff" strokeWidth={3} /> : <Crown size={32} color="#ffffff" />}
+              {paymentGatewayMode === 'manual' && !autoQrisConfId ? <Check size={32} color="#ffffff" strokeWidth={3} /> : <Crown size={32} color="#ffffff" />}
             </div>
 
             <h3 style={{ fontSize: '1.3rem', fontWeight: '800', margin: '0 0 8px 0' }}>
-              {paymentGatewayMode === 'manual' 
+              {paymentGatewayMode === 'manual' && !autoQrisConfId
                 ? 'Bukti Pembayaran Terkirim! ' 
                 : `Selamat! User Premium Aktif (${currentPlan.duration}) `}
             </h3>
             
             <p className="desc-text" style={{ fontSize: '0.85rem', lineHeight: '1.6', marginBottom: '22px', maxWidth: '380px', margin: '0 auto 22px auto' }}>
-              {paymentGatewayMode === 'manual'
+              {paymentGatewayMode === 'manual' && !autoQrisConfId
                 ? `Terima kasih! Bukti transfer paket ${currentPlan.duration} Anda telah masuk ke sistem. Admin akan memvalidasi pembayaran Anda paling lambat 1x24 jam.`
                 : 'Pembayaran Anda telah berhasil diverifikasi secara otomatis. Akun Anda kini resmi memiliki status USER PREMIUM dengan potongan biaya penarikan dompet 2% dan akses penuh ekosistem ngonten.id.'}
             </p>
@@ -1617,7 +1617,7 @@ export default function PremiumModal({
               className="doku-btn-main"
             >
               <span className="doku-white-text">
-                {paymentGatewayMode === 'manual' ? 'Selesai & Tutup' : 'Mulai Eksplorasi Fitur Premium'}
+                {paymentGatewayMode === 'manual' && !autoQrisConfId ? 'Selesai & Tutup' : 'Mulai Eksplorasi Fitur Premium'}
               </span>
             </button>
           </div>
