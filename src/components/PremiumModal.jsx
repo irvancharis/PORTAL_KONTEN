@@ -91,6 +91,7 @@ export default function PremiumModal({
       return;
     }
     const uid = currentUser?.id || currentUser?.uid || currentUser?.username;
+    console.warn('[QRIS_AUTO]', { step, uid, qrisUniqueCode });
     if (step !== 'manual' || !uid || !qrisUniqueCode) return;
     const numericAmount = parseInt(String(currentPlan?.price || '0').replace(/\D/g, ''), 10) || 0;
     const qrisTotalAmount = numericAmount + qrisUniqueCode;
