@@ -3693,12 +3693,15 @@ onMouseLeave={(e) => {
                               <div style={{ border: '1px solid #cbd5e1', borderRadius: '16px', padding: '20px', background: '#ffffff', textAlign: 'center', boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '12px', marginBottom: '16px', borderBottom: '1px dashed #e2e8f0' }}>
                                   <div style={{ textAlign: 'left' }}>
-                                    <span style={{ fontSize: '0.68rem', fontWeight: '800', color: '#0369a1', background: '#e0f2fe', padding: '2px 8px', borderRadius: '6px', letterSpacing: '0.5px' }}>QRIS DINAMIS</span>
-                                    <div style={{ fontSize: '0.85rem', fontWeight: '700', color: '#0f172a', marginTop: '4px' }}>ngonten.id Merchant</div>
+                                    <svg width="68" height="22" viewBox="0 0 110 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="QRIS">
+                                      <rect x="0" y="2" width="108" height="30" rx="6" fill="#0f172a" />
+                                      <text x="54" y="22" textAnchor="middle" fill="#ffffff" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="900" fontSize="16" letterSpacing="2">QRIS</text>
+                                    </svg>
+                                    <div style={{ fontSize: '0.82rem', fontWeight: '700', color: '#0f172a', marginTop: '4px' }}>ngonten.id Merchant</div>
                                   </div>
                                   <div style={{ textAlign: 'right' }}>
                                     <div style={{ fontSize: '0.68rem', color: '#64748b' }}>Total Bayar</div>
-                                    <div style={{ fontSize: '1.1rem', fontWeight: '800', color: '#0f172a' }}>Rp {registeringEvent.ticketPrice.toLocaleString('id-ID')}</div>
+                                    <div style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a' }}>Rp {registeringEvent.ticketPrice.toLocaleString('id-ID')}</div>
                                   </div>
                                 </div>
                                 <div className="qris-scan-frame" style={{ display: 'inline-block', padding: '12px', background: '#ffffff', borderRadius: '16px', border: '1.5px solid #bae6fd' }}>
