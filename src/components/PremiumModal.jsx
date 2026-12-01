@@ -130,7 +130,8 @@ export default function PremiumModal({
       console.log('[QRIS] Snapshot update:', autoQrisConfId, snap.exists(), snap.data()?.status);
       if (snap.exists() && snap.data().status === 'approved') {
         const expiresAt = new Date(Date.now() + (currentPlan?.durationDays || 30) * 24 * 60 * 60 * 1000).toISOString();
-        const updatedUser = { ...currentUser, role: 'premium', isPremium: true, premiumExpiresAt: expiresAt };
+        const preservedRole = (currentUser?.role === 'panitia' || currentUser?.role === 'admin') ? currentUser.role : 'premium';
+        const updatedUser = { ...currentUser, role: preservedRole, isPremium: true, premiumExpiresAt: expiresAt };
         if (setCurrentUser) setCurrentUser(updatedUser);
         if (handleSetUsers && Array.isArray(users)) {
           handleSetUsers(users.map(u => (u.id === currentUser?.id || u.username === currentUser?.username) ? { ...u, ...updatedUser } : u));

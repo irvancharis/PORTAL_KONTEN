@@ -234,14 +234,19 @@ exports.qrisNotificationWebhook = onRequest({ cors: true }, async (req, res) => 
           await db.collection('events').doc(conf.targetId).set({ paymentStatus: 'paid' }, { merge: true });
         } else if (conf.userId || conf.email || conf.username) {
           const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-          const premiumPatch = { role: 'premium', isPremium: true, premiumExpiresAt: expiresAt };
+          const premiumPatch = { isPremium: true, premiumExpiresAt: expiresAt };
           if (conf.userId) {
-            await db.collection('users').doc(conf.userId).set(premiumPatch, { merge: true });
+            const uSnap = await db.collection('users').doc(conf.userId).get();
+            const curRole = uSnap.exists ? uSnap.data()?.role : null;
+            const roleUpdate = (curRole === 'panitia' || curRole === 'admin') ? {} : { role: 'premium' };
+            await db.collection('users').doc(conf.userId).set({ ...premiumPatch, ...roleUpdate }, { merge: true });
           }
           if (conf.email) {
             const byEmail = await db.collection('users').where('email', '==', conf.email).get();
             for (const uDoc of byEmail.docs) {
-              await uDoc.ref.set(premiumPatch, { merge: true });
+              const curRole = uDoc.data()?.role;
+              const roleUpdate = (curRole === 'panitia' || curRole === 'admin') ? {} : { role: 'premium' };
+              await uDoc.ref.set({ ...premiumPatch, ...roleUpdate }, { merge: true });
             }
           }
         }
