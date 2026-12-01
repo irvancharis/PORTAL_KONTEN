@@ -4946,6 +4946,10 @@ export default function AdminPanel({
                           <div style={{ fontSize: '0.8rem', color: '#475569', marginTop: '12px', lineHeight: '1.5' }}>
                             Scan QR di atas menggunakan <strong>DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal <strong>Rp {totalPayAmt.toLocaleString('id-ID')}</strong> sudah otomatis terisi.
                           </div>
+                          <div style={{ marginTop: '12px', padding: '10px 14px', background: '#ffffff', border: '1px solid #bae6fd', borderRadius: '10px', color: '#0369a1', fontSize: '0.8rem', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                            <RefreshCw size={14} className="animate-spin" />
+                            <span>Menunggu Pembayaran Otomatis...</span>
+                          </div>
                         </div>
                       );
                     }
@@ -8431,6 +8435,10 @@ export default function AdminPanel({
                           </div>
                           <div style={{ fontSize: '0.8rem', color: '#475569', marginTop: '12px', lineHeight: '1.5' }}>
                             Scan QR di atas menggunakan <strong>DANA, GoPay, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal <strong>Rp {totalPayAmt.toLocaleString('id-ID')}</strong> sudah otomatis terisi.
+                          </div>
+                          <div style={{ marginTop: '12px', padding: '10px 14px', background: '#ffffff', border: '1px solid #bae6fd', borderRadius: '10px', color: '#0369a1', fontSize: '0.8rem', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                            <RefreshCw size={14} className="animate-spin" />
+                            <span>Menunggu Pembayaran Otomatis...</span>
                           </div>
                         </div>
                       );
