@@ -86,7 +86,7 @@ export default function ProfilePage({
             </span>
           </div>
         ) : (() => {
-          const isPremium = currentUser && (currentUser.role === 'member' || currentUser.role === 'pro') && currentUser.premiumExpiresAt;
+          const isPremium = currentUser && (currentUser.isPremium || currentUser.role === 'premium' || currentUser.role === 'vip' || currentUser.role === 'member' || currentUser.role === 'pro') && currentUser.premiumExpiresAt;
           if (isPremium) {
             const expiryDateStr = new Date(currentUser.premiumExpiresAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
             return (
@@ -230,7 +230,7 @@ export default function ProfilePage({
             <span style={{ fontSize: '0.85rem' }}>Status Akun</span>
           </div>
           {(() => {
-            const isPremium = currentUser && (currentUser.role === 'member' || currentUser.role === 'pro') && currentUser.premiumExpiresAt;
+            const isPremium = currentUser && (currentUser.isPremium || currentUser.role === 'premium' || currentUser.role === 'vip' || currentUser.role === 'member' || currentUser.role === 'pro') && currentUser.premiumExpiresAt;
             if (isPremium) {
               const expiryDateStr = new Date(currentUser.premiumExpiresAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
               return (
@@ -282,7 +282,7 @@ export default function ProfilePage({
 
         {/* Masa Aktif Premium (Only for Premium Users) */}
         {(() => {
-          const isPremium = currentUser && (currentUser.role === 'member' || currentUser.role === 'pro') && currentUser.premiumExpiresAt;
+          const isPremium = currentUser && (currentUser.isPremium || currentUser.role === 'premium' || currentUser.role === 'vip' || currentUser.role === 'member' || currentUser.role === 'pro') && currentUser.premiumExpiresAt;
           if (isPremium) {
             return (
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', paddingTop: '10px' }}>
