@@ -1179,8 +1179,9 @@ export default function PremiumModal({
                     <div style={{ fontSize: '0.78rem', fontWeight: '800', color: '#0369a1', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '12px' }}>
                       Pembayaran QRIS Dinamis
                     </div>
-                    <div style={{ display: 'inline-block', padding: '10px', background: '#ffffff', borderRadius: '12px', border: '1px solid #bae6fd', boxShadow: '0 4px 12px rgba(2, 132, 199, 0.1)' }}>
-                      <img src={activeQris.qrImageUrl} alt="QRIS Dinamis" style={{ width: '210px', height: '210px', display: 'block' }} />
+                    <div className="qris-scan-frame" style={{ display: 'inline-block', padding: '12px', background: '#ffffff', borderRadius: '16px', border: '1.5px solid #bae6fd' }}>
+                      <img src={activeQris.qrImageUrl} alt="QRIS Dinamis" style={{ width: '210px', height: '210px', display: 'block', borderRadius: '8px' }} />
+                      <div className="qris-scan-line" />
                     </div>
                     <div style={{ marginTop: '12px', padding: '8px 12px', background: '#ffffff', borderRadius: '10px', border: '1px solid #bae6fd', display: 'inline-block' }}>
                       <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Total Bayar (Termasuk Kode Unik +{qrisUniqueCode})</div>
@@ -1593,16 +1594,17 @@ export default function PremiumModal({
         {/* ================= STEP 4: SUKSES ================= */}
         {step === 'success' && (
           <div style={{ textAlign: 'center', padding: '10px 0' }}>
-            <div style={{
-              width: '64px',
-              height: '64px',
+            <div className="success-pop-in" style={{
+              width: '68px',
+              height: '68px',
               borderRadius: '50%',
-              backgroundColor: paymentGatewayMode === 'manual' ? '#10b981' : '#0f172a',
+              backgroundColor: (paymentGatewayMode === 'manual' && !autoQrisConfId) ? '#10b981' : '#0f172a',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              margin: '0 auto 16px auto'
+              margin: '0 auto 16px auto',
+              boxShadow: '0 10px 24px rgba(15, 23, 42, 0.18)'
             }}>
               {paymentGatewayMode === 'manual' && !autoQrisConfId ? <Check size={32} color="#ffffff" strokeWidth={3} /> : <Crown size={32} color="#ffffff" />}
             </div>
