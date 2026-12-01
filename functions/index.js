@@ -234,7 +234,7 @@ exports.qrisNotificationWebhook = onRequest({ cors: true }, async (req, res) => 
           await db.collection('events').doc(conf.targetId).set({ paymentStatus: 'paid' }, { merge: true });
         } else if (conf.userId) {
           const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-          await db.collection('users').doc(conf.userId).set({ role: conf.targetRole || 'vip', premiumExpiresAt: expiresAt }, { merge: true });
+          await db.collection('users').doc(conf.userId).set({ role: 'premium', isPremium: true, premiumExpiresAt: expiresAt }, { merge: true });
         }
         updated.push({ collection: 'confirmations', id: docSnap.id, amount });
         break;

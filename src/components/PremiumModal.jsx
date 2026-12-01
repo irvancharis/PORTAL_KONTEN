@@ -109,7 +109,7 @@ export default function PremiumModal({
       baseAmount: numericAmount,
       uniqueCode: qrisUniqueCode,
       plan: billingCycle,
-      targetRole: 'vip',
+      targetRole: 'premium',
       method: 'qris_dinamis',
       status: 'pending',
       createdAt: new Date().toISOString()
@@ -129,6 +129,7 @@ export default function PremiumModal({
     const unsub = onSnapshot(doc(db, 'confirmations', autoQrisConfId), (snap) => {
       console.log('[QRIS] Snapshot update:', autoQrisConfId, snap.exists(), snap.data()?.status);
       if (snap.exists() && snap.data().status === 'approved') {
+        if (onUpgradeSuccess) onUpgradeSuccess(billingCycle);
         setStep('success');
       }
     });
