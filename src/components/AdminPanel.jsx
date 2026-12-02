@@ -3585,9 +3585,13 @@ export default function AdminPanel({
                                 </td>
                               )}
                               <td style={{ textAlign: 'center' }}>
-                                <a href={sub.videoUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '6px 14px', fontSize: '0.75rem', fontWeight: '600', borderRadius: '8px', background: '#0f172a', color: '#ffffff', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                                  <span style={{ color: '#ffffff' }}>{sub.platform?.toLowerCase() === 'googlereview' ? 'Buka Maps ↗' : 'Buka Video ↗'}</span>
-                                </a>
+                                <button
+                                  type="button"
+                                  onClick={() => window.open(sub.videoUrl, '_blank', 'noopener,noreferrer')}
+                                  style={{ display: 'inline-block', padding: '6px 14px', fontSize: '0.75rem', fontWeight: '600', borderRadius: '8px', background: '#0f172a', color: '#ffffff', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                                >
+                                  {sub.platform?.toLowerCase() === 'googlereview' ? 'Buka Maps ↗' : 'Buka Video ↗'}
+                                </button>
                               </td>
                             </tr>
                           ))}
