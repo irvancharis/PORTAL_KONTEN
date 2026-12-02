@@ -4151,13 +4151,14 @@ export default function AdminPanel({
                       <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-primary)', fontSize: '0.92rem', fontWeight: '600' }}>Biaya Pendaftaran / Tiket Event (IDR)</label>
                       <input 
                         type="text" 
+                        disabled={Boolean(editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid')}
                         value={formatInputCurrency(eventTicketPrice)} 
                         onChange={(e) => {
                           const parsed = e.target.value.replace(/\D/g, '');
                           setEventTicketPrice(parsed ? parseInt(parsed) : 0);
                         }} 
                         placeholder="0 (Gratis)" 
-                        style={{ width: '100%', padding: '12px 14px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'white', fontSize: '0.9rem', outline: 'none' }} 
+                        style={{ width: '100%', padding: '12px 14px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'white', fontSize: '0.9rem', outline: 'none', opacity: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 0.55 : 1, cursor: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 'not-allowed' : 'text' }} 
                       />
                       <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '4px', display: 'block' }}>
                         Isi dengan 0 atau biarkan kosong jika pendaftaran/tiket masuk event ini gratis (tidak dipungut biaya).
@@ -4229,10 +4230,10 @@ export default function AdminPanel({
                               <span>Budget Campaign (IDR)</span>
                               <InfoTooltip text="Total budget yang disiapkan untuk dibagikan ke kreator berdasarkan performa views video mereka." />
                             </label>
-                            <input type="text" required value={formatInputCurrency(eventBudget)} onChange={(e) => {
+                            <input type="text" required disabled={Boolean(editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid')} value={formatInputCurrency(eventBudget)} onChange={(e) => {
                               const parsed = e.target.value.replace(/\D/g, '');
                               setEventBudget(parsed ? parseInt(parsed) : 0);
-                            }} style={{ width: '100%', padding: '10px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '6px', color: 'white', fontSize: '0.85rem' }} />
+                            }} style={{ width: '100%', padding: '10px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '6px', color: 'white', fontSize: '0.85rem', opacity: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 0.55 : 1, cursor: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 'not-allowed' : 'text' }} />
                           </div>
                           <div className="form-group" style={{ marginBottom: 0 }}>
                             <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap', marginBottom: '8px' }}>
@@ -4300,10 +4301,10 @@ export default function AdminPanel({
                               <span>Budget Campaign (IDR)</span>
                               <InfoTooltip text="Total budget ulasan yang disiapkan oleh brand." />
                             </label>
-                            <input type="text" required value={formatInputCurrency(eventBudget)} onChange={(e) => {
+                            <input type="text" required disabled={Boolean(editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid')} value={formatInputCurrency(eventBudget)} onChange={(e) => {
                               const parsed = e.target.value.replace(/\D/g, '');
                               setEventBudget(parsed ? parseInt(parsed) : 0);
-                            }} style={{ width: '100%', padding: '10px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '6px', color: 'white', fontSize: '0.85rem' }} />
+                            }} style={{ width: '100%', padding: '10px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '6px', color: 'white', fontSize: '0.85rem', opacity: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 0.55 : 1, cursor: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 'not-allowed' : 'text' }} />
                           </div>
                           <div className="form-group" style={{ marginBottom: 0 }}>
                             <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap', marginBottom: '8px' }}>
