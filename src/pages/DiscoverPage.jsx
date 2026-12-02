@@ -875,8 +875,11 @@ export default function DiscoverPage({
                   </div>
                 </div>
                 <div className="creators-grid">
-                  {(users.filter(u => u.role !== 'superadmin' && u.role !== 'staf' && !u.isCommunity).slice(0, 5).length > 0 ? 
-                    users.filter(u => u.role !== 'superadmin' && u.role !== 'staf' && !u.isCommunity).slice(0, 5).map(u => ({
+                  {(users.filter(u => u.role !== 'superadmin' && u.role !== 'staf' && !u.isCommunity).length > 0 ? 
+                    [...users.filter(u => u.role !== 'superadmin' && u.role !== 'staf' && !u.isCommunity)]
+                      .sort((a, b) => (b.points || b.reputationPoints || b.score || 0) - (a.points || a.reputationPoints || a.score || 0))
+                      .slice(0, 5)
+                      .map(u => ({
                       id: u.id,
                       username: u.username,
                       name: u.name || u.organizerName || u.username,
