@@ -9601,7 +9601,7 @@ export default function AdminPanel({
                         {[
                           { id: 'event-dashboard', label: 'Ringkasan & Metrik' },
                           { id: 'event-manage', label: 'Kelola Campaign' },
-                          { id: 'confirmations', label: 'Verifikasi Pembayaran' },
+
                           { id: 'withdrawals', label: 'Pencairan Dana' },
                           { id: 'finance-report', label: 'Jurnal Kas Finansial' },
                           { id: 'creator-marketplace', label: 'Katalog Kreator' },
