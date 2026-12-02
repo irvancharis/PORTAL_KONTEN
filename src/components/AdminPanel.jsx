@@ -1089,6 +1089,14 @@ export default function AdminPanel({
           : (parseInt(eventBudget) || 0));
 
         if (editingEventId) {
+          const existingEvt = events.find(ev => ev.id === editingEventId);
+          const isRunning = existingEvt?.paymentStatus === 'paid';
+          if (isRunning && existingEvt) {
+            if (eventBudget < (existingEvt.campaignBudget || 0)) {
+              alert('Budget/Hadiah tidak boleh diturunkan saat campaign sudah berjalan.');
+              return;
+            }
+          }
           setEvents(events.map(evt => {
             if (evt.id === editingEventId) {
               return {
@@ -3963,6 +3971,17 @@ export default function AdminPanel({
                   </button>
                 </div>
 
+                {(() => {
+                  const editingEvtObj = editingEventId ? events.find(ev => ev.id === editingEventId) : null;
+                  const isRunningEdit = Boolean(editingEvtObj && editingEvtObj.paymentStatus === 'paid');
+                  if (!isRunningEdit) return null;
+                  return (
+                    <div style={{ padding: '12px 14px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', marginBottom: '16px', fontSize: '0.8rem', color: '#92400e', lineHeight: 1.5 }}>
+                      <strong>Mode Edit Terbatas (Campaign Berjalan):</strong> Anda dapat memperbarui Judul, Deskripsi, Poster, Lokasi, atau memperpanjang Deadline. Pengaturan finansial (Tipe, Mode Budget, Nominal Budget/Tiket, Regional) dikunci demi keadilan peserta.
+                    </div>
+                  );
+                })()}
+
                 {isEventFormLoading ? (
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 0', gap: '16px' }} className="animate-fade-in">
                     <div style={{
@@ -5509,6 +5528,17 @@ export default function AdminPanel({
                     <X size={20} style={{ color: 'var(--text-secondary)' }} />
                   </button>
                 </div>
+
+                {(() => {
+                  const editingEvtObj = editingEventId ? events.find(ev => ev.id === editingEventId) : null;
+                  const isRunningEdit = Boolean(editingEvtObj && editingEvtObj.paymentStatus === 'paid');
+                  if (!isRunningEdit) return null;
+                  return (
+                    <div style={{ padding: '12px 14px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', marginBottom: '16px', fontSize: '0.8rem', color: '#92400e', lineHeight: 1.5 }}>
+                      <strong>Mode Edit Terbatas (Campaign Berjalan):</strong> Anda dapat memperbarui Judul, Deskripsi, Poster, Lokasi, atau memperpanjang Deadline. Pengaturan finansial (Tipe, Mode Budget, Nominal Budget/Tiket, Regional) dikunci demi keadilan peserta.
+                    </div>
+                  );
+                })()}
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                   {/* Event & Proof Info */}
