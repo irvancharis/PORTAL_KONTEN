@@ -4004,7 +4004,7 @@ export default function AdminPanel({
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
                     <div className="form-group">
                       <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-primary)', fontSize: '0.92rem', fontWeight: '600' }}>Tipe Campaign</label>
-                      <select value={eventType} onChange={(e) => setEventType(e.target.value)} style={{ width: '100%', padding: '12px 14px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'white', fontSize: '0.9rem', outline: 'none' }}>
+                      <select disabled={Boolean(editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid')} value={eventType} onChange={(e) => setEventType(e.target.value)} style={{ width: '100%', padding: '12px 14px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'white', fontSize: '0.9rem', outline: 'none', opacity: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 0.55 : 1, cursor: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 'not-allowed' : 'pointer' }}>
                         <option value="competition">Kompetisi (Kirim Karya)</option>
                         <option value="regular">Acara / Festival / Seminar (E-Tiket & Check-In)</option>
                       </select>
@@ -4210,6 +4210,7 @@ export default function AdminPanel({
                         value={eventBudgetMode} 
                         onChange={(e) => {
                           const val = e.target.value;
+                          if (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') return;
                           setEventBudgetMode(val);
                           if (val === 'submit') {
                             setEventJuknisPlatforms({ TikTok: false, Instagram: false, YouTube: false, Facebook: false, GoogleReview: true });
