@@ -259,3 +259,88 @@ exports.qrisNotificationWebhook = onRequest({ cors: true }, async (req, res) => 
     return res.status(500).json({ error: err.message });
   }
 });
+
+// =========================================================================
+// 4. AUTO-SYNC VIDEO VIEWS (YouTube Data API v3 + TikTok/IG Public Fetch)
+// =========================================================================
+const { onSchedule } = require('firebase-functions/v2/scheduler');
+
+function extractYouTubeId(url) {
+  if (!url) return null;
+  const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|v\/))([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+async function fetchPublicVideoViews(videoUrl, platform) {
+  const url = String(videoUrl || '').trim();
+  if (!url) return null;
+  const ytId = extractYouTubeId(url);
+  if (ytId || String(platform || '').toLowerCase().includes('youtube')) {
+    const apiKey = process.env.YOUTUBE_API_KEY;
+    if (!apiKey || !ytId) return null;
+    try {
+      const resp = await axios.get(`https://www.googleapis.com/youtube/v3/videos`, {
+        params: { part: 'statistics', id: ytId, key: apiKey },
+        timeout: 8000
+      });
+      const stats = resp.data?.items?.[0]?.statistics;
+      if (stats && stats.viewCount !== undefined) {
+        return { views: parseInt(stats.viewCount, 10) || 0, likes: parseInt(stats.likeCount || '0', 10) || 0 };
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  // TikTok / Instagram public metadata fallback
+  try {
+    const resp = await axios.get(url, {
+      timeout: 8000,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+      }
+    });
+    const html = typeof resp.data === 'string' ? resp.data : JSON.stringify(resp.data || '');
+    const playMatch = html.match(/"playCount"\s*:\s*(\d+)/) || html.match(/"view_count"\s*:\s*(\d+)/) || html.match(/"video_view_count"\s*:\s*(\d+)/);
+    if (playMatch && playMatch[1]) {
+      return { views: parseInt(playMatch[1], 10) || 0 };
+    }
+  } catch (_) {}
+  return null;
+}
+
+async function runSyncForSubmissions(docs) {
+  let updatedCount = 0;
+  const nowIso = new Date().toISOString();
+  for (const docSnap of docs) {
+    const sub = docSnap.data();
+    if (!sub.videoUrl) continue;
+    const result = await fetchPublicVideoViews(sub.videoUrl, sub.platform);
+    if (result && typeof result.views === 'number') {
+      const patch = { views: result.views, lastSyncedAt: nowIso };
+      if (typeof result.likes === 'number') patch.likes = result.likes;
+      await docSnap.ref.update(patch);
+      updatedCount++;
+    }
+  }
+  return updatedCount;
+}
+
+exports.syncSubmissionViews = onRequest({ cors: true }, async (req, res) => {
+  try {
+    const eventId = req.body?.eventId || req.query?.eventId;
+    const db = admin.firestore();
+    let query = db.collection('eventSubmissions');
+    if (eventId) query = query.where('eventId', '==', eventId);
+    const snap = await query.get();
+    const updatedCount = await runSyncForSubmissions(snap.docs);
+    return res.status(200).json({ success: true, total: snap.size, updatedCount });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+exports.scheduledSyncSubmissionViews = onSchedule('every 6 hours', async () => {
+  const db = admin.firestore();
+  const snap = await db.collection('eventSubmissions').get();
+  await runSyncForSubmissions(snap.docs);
+});
