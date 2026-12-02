@@ -3498,6 +3498,9 @@ export default function AdminPanel({
                       style={{ width: '100%', padding: '8px 12px 8px 36px', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)', borderRadius: '20px', color: 'white', fontSize: '0.82rem', outline: 'none' }}
                     />
                   </div>
+                  <div style={{ fontSize: '0.76rem', color: '#475569', background: '#f8fafc', border: '1px solid #e2e8f0', padding: '7px 12px', borderRadius: '10px', fontWeight: '500' }}>
+                    Data jumlah views diperbarui secara otomatis oleh sistem setiap 6 jam.
+                  </div>
                   {selectedManageEvent.budgetMode !== 'views' && (
                     <button
                       onClick={handleSyncAllSubmissions}
@@ -3543,7 +3546,6 @@ export default function AdminPanel({
                             <th>{selectedManageEvent.budgetMode === 'submit' ? 'Peserta & Google Akun' : 'Peserta & Judul Film'}</th>
                             <th>{selectedManageEvent.budgetMode === 'submit' ? 'Platform & Maps' : 'Platform & Link Video'}</th>
                             {selectedManageEvent.budgetMode !== 'submit' && <th style={{ textAlign: 'right' }}>Jumlah Views</th>}
-                            {selectedManageEvent.budgetMode !== 'submit' && <th style={{ textAlign: 'right' }}>Jumlah Likes</th>}
                             {selectedManageEvent.budgetMode !== 'views' && (
                               <th style={{ textAlign: 'center' }}>
                                 {selectedManageEvent.budgetMode === 'submit' ? 'Status Ulasan' : 'Skor Juri'}
@@ -3568,7 +3570,6 @@ export default function AdminPanel({
                                 </div>
                               </td>
                               {selectedManageEvent.budgetMode !== 'submit' && <td style={{ textAlign: 'right', fontWeight: '700', color: 'var(--text-primary)' }}>{sub.views?.toLocaleString('id-ID') || 0}</td>}
-                              {selectedManageEvent.budgetMode !== 'submit' && <td style={{ textAlign: 'right', color: '#f43f5e', fontWeight: '600' }}>&#9829; {sub.likes?.toLocaleString('id-ID') || 0}</td>}
                               {selectedManageEvent.budgetMode !== 'views' && (
                                 <td style={{ textAlign: 'center' }}>
                                   {selectedManageEvent.budgetMode === 'submit' ? (
