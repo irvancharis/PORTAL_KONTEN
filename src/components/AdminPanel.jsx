@@ -3564,10 +3564,7 @@ export default function AdminPanel({
                                 </div>
                               </td>
                               <td>
-                                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                                  <span style={{ fontSize: '0.72rem', background: 'var(--bg-secondary)', color: 'var(--text-primary)', border: '1px solid var(--border-color)', padding: '2px 8px', borderRadius: '6px', fontWeight: '600' }}>{sub.platform || 'YouTube'}</span>
-                                  <a href={sub.videoUrl} target="_blank" rel="noreferrer" style={{ color: '#2563eb', textDecoration: 'none', fontSize: '0.78rem', fontWeight: '600' }}>{sub.platform?.toLowerCase() === 'googlereview' ? 'Buka Maps ↗' : 'Buka Video ↗'}</a>
-                                </div>
+                                <span style={{ fontSize: '0.72rem', background: 'var(--bg-secondary)', color: 'var(--text-primary)', border: '1px solid var(--border-color)', padding: '3px 10px', borderRadius: '6px', fontWeight: '600' }}>{sub.platform || 'YouTube'}</span>
                               </td>
                               {selectedManageEvent.budgetMode !== 'submit' && <td style={{ textAlign: 'right', fontWeight: '700', color: 'var(--text-primary)' }}>{sub.views?.toLocaleString('id-ID') || 0}</td>}
                               {selectedManageEvent.budgetMode !== 'views' && (
@@ -3588,7 +3585,9 @@ export default function AdminPanel({
                                 </td>
                               )}
                               <td style={{ textAlign: 'center' }}>
-                                <button className="btn btn-sm" onClick={() => setPreviewSubmission(sub)} style={{ padding: '6px 14px', fontSize: '0.75rem', fontWeight: '600', borderRadius: '8px', background: '#0f172a', color: '#ffffff', border: 'none', cursor: 'pointer' }}>Pratinjau</button>
+                                <a href={sub.videoUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '6px 14px', fontSize: '0.75rem', fontWeight: '600', borderRadius: '8px', background: '#0f172a', color: '#ffffff', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                                  {sub.platform?.toLowerCase() === 'googlereview' ? 'Buka Maps ↗' : 'Buka Video ↗'}
+                                </a>
                               </td>
                             </tr>
                           ))}
