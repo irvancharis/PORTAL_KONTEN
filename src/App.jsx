@@ -2454,7 +2454,7 @@ export default function App() {
             onMouseEnter={(e) => e.currentTarget.style.color = 'white'}
             onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
           >
-            <span>â† Kembali ke Beranda</span>
+            <span>&larr; Kembali ke Beranda</span>
           </button>
           </div>
         </div>
