@@ -6527,6 +6527,30 @@ export default function AdminPanel({
                         {/* Right Section: Compact Action Buttons & CTA */}
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }} onClick={(e) => e.stopPropagation()}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <button
+                              type="button"
+                              className="action-btn"
+                              onClick={() => {
+                                const url = `${window.location.origin}/event/${evt.id}`;
+                                navigator.clipboard?.writeText(url);
+                                alert(`Link campaign berhasil disalin:\n${url}`);
+                              }}
+                              style={{
+                                color: 'var(--text-primary)',
+                                cursor: 'pointer',
+                                background: 'var(--bg-main)',
+                                border: '1px solid var(--border-color)',
+                                padding: '8px',
+                                borderRadius: '10px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                transition: 'all 0.2s'
+                              }}
+                              title="Salin Link Campaign"
+                            >
+                              <Copy size={15} />
+                            </button>
                             <button 
                               className="action-btn" 
                               onClick={() => { setSelectedManageEvent(evt); setInnerManageTab('participants'); }} 
