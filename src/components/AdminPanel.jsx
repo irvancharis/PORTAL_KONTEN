@@ -365,7 +365,7 @@ export default function AdminPanel({
   setShowPremiumModal,
   handleOpenLoginModal
 }) {
-  const isPanitia = currentUser && (currentUser.role === 'panitia' || currentUser.role === 'user');
+  const isPanitia = currentUser && currentUser.role !== 'superadmin' && currentUser.role !== 'admin' && currentUser.role !== 'staf';
   const myEvents = isPanitia 
     ? events.filter(e => e.creator === currentUser.username) 
     : events;
@@ -2670,7 +2670,7 @@ export default function AdminPanel({
           {/* Latest Activities / Informasi Terbaru Feed */}
           {(() => {
             const activities = [];
-            const isPanitia = currentUser && (currentUser.role === 'panitia' || currentUser.role === 'user');
+            const isPanitia = currentUser && currentUser.role !== 'superadmin' && currentUser.role !== 'admin' && currentUser.role !== 'staf';
             const isSuperadmin = currentUser && currentUser.role === 'superadmin';
 
             // 1. Participant registrations
