@@ -892,6 +892,7 @@ export default function DiscoverPage({
                       id: u.id,
                       username: u.username,
                       name: u.name || u.organizerName || u.username,
+                      userRegional: u.userRegional || u.regional || u.city || 'Indonesia',
                       userCategory: u.userCategory || 'Kreator Digital',
                       avatar: u.organizerAvatar || `https://api.dicebear.com/7.x/adventurer/svg?seed=${u.username}`
                     })) : [
