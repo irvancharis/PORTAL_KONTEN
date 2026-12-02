@@ -24,7 +24,7 @@ service cloud.firestore {
     match /users/{userId} {
       // Izinkan membaca data user dasar (termasuk verifikasi admin id '1' atau profil)
       allow get: if true;
-      allow list: if isAuthenticated();
+      allow list: if true;
       
       // User hanya boleh mengupdate profilnya sendiri, namun tidak boleh memodifikasi role, walletBalance, atau status blacklist
       allow update: if isAdmin() || (
