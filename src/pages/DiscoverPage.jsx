@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { db } from '../firebase';
+import { collection, getDocs, limit, query } from 'firebase/firestore';
 import { 
   X, 
   Calendar, 
@@ -76,6 +78,20 @@ export default function DiscoverPage({
   handleToggleJoinCommunity
 }) {
   const [selectedCreatorProfile, setSelectedCreatorProfile] = React.useState(null);
+  const [publicUsers, setPublicUsers] = useState([]);
+
+  useEffect(() => {
+    if (users && users.length > 0) return;
+    getDocs(query(collection(db, 'users'), limit(30)))
+      .then((snap) => {
+        if (!snap.empty) {
+          setPublicUsers(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+        }
+      })
+      .catch(() => {});
+  }, [users?.length]);
+
+  const activeUsers = (users && users.length > 0) ? users : publicUsers;
   
   const isPlayRoute = typeof window !== 'undefined' && window.location.pathname.startsWith('/play/');
 
@@ -875,8 +891,8 @@ export default function DiscoverPage({
                   </div>
                 </div>
                 <div className="creators-grid">
-                  {(users.filter(u => u.role !== 'superadmin' && u.role !== 'staf' && !u.isCommunity).length > 0 ? 
-                    [...users.filter(u => u.role !== 'superadmin' && u.role !== 'staf' && !u.isCommunity)]
+                  {(activeUsers.filter(u => u.role !== 'superadmin' && u.role !== 'staf' && !u.isCommunity).length > 0 ? 
+                    [...activeUsers.filter(u => u.role !== 'superadmin' && u.role !== 'staf' && !u.isCommunity)]
                       .sort((a, b) => {
                         const getPts = (u) => {
                           const base = u.points || u.reputationPoints || u.score || 0;
