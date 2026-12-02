@@ -4015,12 +4015,13 @@ export default function AdminPanel({
                     <div className="form-group">
                       <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-primary)', fontSize: '0.92rem', fontWeight: '600' }}>Mekanisme Area / Target Regional</label>
                       <select 
+                        disabled={Boolean(editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid')}
                         value={eventAreaMode} 
                         onChange={(e) => {
                           setEventAreaMode(e.target.value);
                           if (e.target.value === 'all') setEventAreaRegional('');
                         }} 
-                        style={{ width: '100%', padding: '12px 14px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'white', fontSize: '0.9rem', outline: 'none' }}
+                        style={{ width: '100%', padding: '12px 14px', background: '#111827', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'white', fontSize: '0.9rem', outline: 'none', opacity: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 0.55 : 1, cursor: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 'not-allowed' : 'pointer' }}
                       >
                         <option value="all">Nasional (Semua Area)</option>
                         <option value="regional">Regional Khusus (Kota Tertentu)</option>
@@ -4029,12 +4030,14 @@ export default function AdminPanel({
                     <div className="form-group">
                       <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-primary)', fontSize: '0.92rem', fontWeight: '600' }}>Pilih Kota / Regional</label>
                       {eventAreaMode === 'regional' ? (
-                        <SearchableSelect 
-                          value={eventAreaRegional}
-                          onChange={setEventAreaRegional}
-                          placeholder="Pilih kota khusus..."
-                          options={regions.length > 0 ? regions : INDONESIAN_REGIONS}
-                        />
+                        <div style={{ pointerEvents: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 'none' : 'auto', opacity: (editingEventId && events.find(ev => ev.id === editingEventId)?.paymentStatus === 'paid') ? 0.55 : 1 }}>
+                          <SearchableSelect 
+                            value={eventAreaRegional}
+                            onChange={setEventAreaRegional}
+                            placeholder="Pilih kota khusus..."
+                            options={regions.length > 0 ? regions : INDONESIAN_REGIONS}
+                          />
+                        </div>
                       ) : (
                         <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                           Terbuka untuk Semua Area (Nasional)
