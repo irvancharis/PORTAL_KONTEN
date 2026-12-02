@@ -3586,7 +3586,7 @@ export default function AdminPanel({
                               )}
                               <td style={{ textAlign: 'center' }}>
                                 <a href={sub.videoUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '6px 14px', fontSize: '0.75rem', fontWeight: '600', borderRadius: '8px', background: '#0f172a', color: '#ffffff', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                                  {sub.platform?.toLowerCase() === 'googlereview' ? 'Buka Maps ↗' : 'Buka Video ↗'}
+                                  <span style={{ color: '#ffffff' }}>{sub.platform?.toLowerCase() === 'googlereview' ? 'Buka Maps ↗' : 'Buka Video ↗'}</span>
                                 </a>
                               </td>
                             </tr>
