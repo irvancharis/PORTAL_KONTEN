@@ -54,6 +54,7 @@ import {
   Copy,
   CheckCircle2,
   Sliders
+  , RefreshCw
 } from 'lucide-react';
 
 import INDONESIAN_REGIONS from '../data/regions.json';
