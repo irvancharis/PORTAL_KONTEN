@@ -4994,7 +4994,7 @@ export default function AdminPanel({
                   {/* Rekening Tujuan Platform Card Modern High-Contrast */}
                   {(() => {
                     let savedStorageBanks = [];
-                    const totalPayAmt = (payingEvent?.totalPayment ?? ((payingEvent?.campaignBudget || 0) + (payingEvent?.adminFee || 0)));
+                    const totalPayAmt = (depositingEvent?.totalPayment ?? ((depositingEvent?.campaignBudget || 0) + (depositingEvent?.adminFee || 0)));
                     const activeQris = getActiveQrisForAmount(totalPayAmt);
                     if (activeQris) {
                       return (
@@ -8519,7 +8519,7 @@ export default function AdminPanel({
                   onChange={async (e) => {
                     const file = e.target.files?.[0];
                     if (!file) return;
-                    const totalPayAmt = (payingEvent?.totalPayment ?? ((payingEvent?.campaignBudget || 0) + (payingEvent?.adminFee || 0)));
+                    const totalPayAmt = (depositingEvent?.totalPayment ?? ((depositingEvent?.campaignBudget || 0) + (depositingEvent?.adminFee || 0)));
                     const activeQris = getActiveQrisForAmount(totalPayAmt);
                     if (activeQris) {
                       return (
