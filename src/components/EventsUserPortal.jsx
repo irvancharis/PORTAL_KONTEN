@@ -437,7 +437,16 @@ export default function EventsUserPortal({
       status: 'pending',
       createdAt: new Date().toISOString()
     };
-    setDoc(doc(db, 'confirmations', confId), newConf, { merge: true }).catch(() => {});
+    if (!db || typeof setDoc !== 'function' || typeof onSnapshot !== 'function') {
+      console.error('Firebase tidak terinisialisasi dengan lengkap.');
+      setRegisteringEvent(null);
+      return;
+    }
+    setDoc(doc(db, 'confirmations', confId), newConf, { merge: true })
+      .catch(err => {
+        console.error('Gagal menyimpan konfirmasi pembayaran tiket:', err);
+        setRegisteringEvent(null);
+      });
     const unsub = onSnapshot(doc(db, 'confirmations', confId), (snap) => {
       if (snap.exists() && snap.data().status === 'approved') {
         const participantId = `part_${registeringEvent.id}_${uid}`;
@@ -456,7 +465,10 @@ export default function EventsUserPortal({
           paidAmount: qrisTotalAmount,
           registeredAt: new Date().toISOString()
         };
-        setDoc(doc(db, 'eventParticipants', participantId), newPart, { merge: true }).catch(() => {});
+        setDoc(doc(db, 'eventParticipants', participantId), newPart, { merge: true })
+          .catch(err => {
+            console.error('Gagal menyimpan peserta event:', err);
+          });
         if (typeof setEventParticipants === 'function') {
           setEventParticipants(prev => {
             const exists = (prev || []).some(p => p.id === participantId);

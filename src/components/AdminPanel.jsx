@@ -5,6 +5,7 @@ import React, {
   useMemo
 } from 'react';
 import { isFirebaseConfigured, db } from '../firebase';
+import { doc, setDoc, onSnapshot } from 'firebase/firestore';
 import { createPortal } from 'react-dom';
 import { getPaymentMethodConfig, savePaymentMethodConfig, getActiveQrisForAmount } from '../utils/paymentMethodHelper';
 import { decodeQrisFromImageFile } from '../utils/qris';
@@ -689,7 +690,16 @@ export default function AdminPanel({
       status: 'pending',
       createdAt: new Date().toISOString()
     };
-    setDoc(doc(db, 'confirmations', confId), newConf, { merge: true }).catch(() => {});
+    if (!db || typeof setDoc !== 'function' || typeof onSnapshot !== 'function') {
+      console.error('Firebase tidak terinisialisasi dengan lengkap (db/setDoc/onSnapshot).');
+      setDepositingEvent(null);
+      return;
+    }
+    setDoc(doc(db, 'confirmations', confId), newConf, { merge: true })
+      .catch(err => {
+        console.error('Gagal menyimpan konfirmasi pembayaran event:', err);
+        setDepositingEvent(null);
+      });
     const unsub = onSnapshot(doc(db, 'confirmations', confId), (snap) => {
       if (snap.exists() && snap.data().status === 'approved') {
         const evtTitle = depositingEvent.title;
@@ -700,6 +710,9 @@ export default function AdminPanel({
         setDepositingEvent(null);
         setCampaignPaySuccessModal({ eventTitle: evtTitle, paidAmount: totalPayAmt });
       }
+    }, (err) => {
+      console.error('Gagal memantau konfirmasi pembayaran:', err);
+      setDepositingEvent(null);
     });
     return () => unsub();
   }, [depositingEvent?.id]);
