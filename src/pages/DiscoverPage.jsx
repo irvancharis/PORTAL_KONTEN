@@ -607,7 +607,7 @@ export default function DiscoverPage({
                                   </div>
                                 )}
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
-                                  <span style={{
+                                  <div style={{
                                     width: '24px',
                                     height: '24px',
                                     borderRadius: '50%',
@@ -618,10 +618,11 @@ export default function DiscoverPage({
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    flexShrink: 0
+                                    flexShrink: 0,
+                                    letterSpacing: '0.02em'
                                   }}>
                                     {(evt.organizerName || evt.creatorName || evt.creator || 'P').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
-                                  </span>
+                                  </div>
                                   <span style={{ fontSize: '0.84rem', color: '#64748b', fontWeight: '500' }}>
                                     {evt.organizerName || evt.creatorName || evt.creator || 'Penyelenggara'}
                                   </span>
@@ -825,7 +826,7 @@ export default function DiscoverPage({
                                   </div>
                                 )}
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
-                                  <span style={{
+                                  <div style={{
                                     width: '24px',
                                     height: '24px',
                                     borderRadius: '50%',
@@ -836,10 +837,11 @@ export default function DiscoverPage({
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    flexShrink: 0
+                                    flexShrink: 0,
+                                    letterSpacing: '0.02em'
                                   }}>
                                     {(evt.organizerName || evt.creatorName || evt.creator || 'P').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
-                                  </span>
+                                  </div>
                                   <span style={{ fontSize: '0.84rem', color: '#64748b', fontWeight: '500' }}>
                                     {evt.organizerName || evt.creatorName || evt.creator || 'Penyelenggara'}
                                   </span>
