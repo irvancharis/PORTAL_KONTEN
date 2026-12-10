@@ -1765,7 +1765,8 @@ export default function App() {
               transition: 'all 0.3s ease',
               ...(loginModalMode === 'register' ? { maxWidth: '720px', width: '100%' } : {})
             }}
-            className={loginModalMode === 'register' ? 'register-wide-card' : ''}
+            className={`animate-fade-in ${loginModalMode === 'register' ? 'register-wide-card' : ''}`}
+            key={loginModalMode}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
               <h3 style={{ fontSize: '1.2rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', margin: 0, color: 'var(--text-primary)' }}>
