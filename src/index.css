@@ -6973,4 +6973,12 @@ html {
     width: 100% !important;
     max-width: 100% !important;
   }
+  .dashboard-container,
+  .event-portal-container {
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
 }

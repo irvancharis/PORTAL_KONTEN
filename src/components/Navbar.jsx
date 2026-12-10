@@ -752,7 +752,7 @@ export default function Navbar({
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => handleTabChange(tab.id)}
+                    onClick={() => setActiveTab(tab.id)}
                     style={{
                       padding: '7px 14px',
                       borderRadius: '10px',
