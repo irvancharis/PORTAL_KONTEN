@@ -6960,8 +6960,18 @@ html {
   }
 }
 
+/* --- Global Search Input Focus (No Blue Box) --- */
+.navbar input:focus,
+.search-bar input:focus,
+.search-input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 /* --- Full-Page Desktop Topbar Layout (No Left Sidebar) --- */
 @media (min-width: 769px) {
+  .navbar-left > button,
+  .menu-toggle-btn,
   .sidebar,
   .yt-sidebar,
   aside.sidebar {
@@ -6972,13 +6982,19 @@ html {
     margin-left: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
+    padding-top: 24px !important;
   }
   .dashboard-container,
-  .event-portal-container {
+  .event-portal-container,
+  .events-user-portal,
+  .communities-container,
+  .community-portal-container {
     max-width: 1200px !important;
+    width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;
     padding-left: 24px !important;
     padding-right: 24px !important;
+    box-sizing: border-box !important;
   }
 }
