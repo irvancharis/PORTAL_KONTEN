@@ -172,8 +172,8 @@ export default function DiscoverPage({
   if (activeTab === 'discover' && searchQuery) {
     return (
       /* UNIFIED SEARCH RESULTS VIEW */
-      <div className="search-results-wrapper">
-        <div className="search-results-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', maxWidth: '1040px', margin: '0 auto 20px auto', paddingBottom: '14px', borderBottom: '1px solid #e2e8f0', flexWrap: 'wrap', gap: '12px' }}>
+      <div className="search-results-wrapper" style={{ width: '100%', maxWidth: '1200px', margin: '0 auto', padding: '24px', boxSizing: 'border-box' }}>
+        <div className="search-results-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', margin: '0 0 20px 0', paddingBottom: '14px', borderBottom: '1px solid #e2e8f0', flexWrap: 'wrap', gap: '12px' }}>
           <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: '800', color: 'var(--text-primary)' }}>Hasil Pencarian: &ldquo;{searchQuery}&rdquo;</h2>
           <button 
             className="btn btn-outline" 
