@@ -2867,7 +2867,7 @@ export default function EventsUserPortal({
                   fontWeight: '600',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  display: 'inline-flex',
+                  display: 'none',
                   alignItems: 'center',
                   gap: '8px',
                   outline: 'none',
