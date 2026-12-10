@@ -3179,7 +3179,7 @@ export default function EventsUserPortal({
               onClick={handleCreateEventClick}
               className="btn btn-primary"
               style={{
-                display: 'inline-flex',
+                display: currentUser ? 'inline-flex' : 'none',
                 alignItems: 'center',
                 gap: '8px',
                 background: 'white',
