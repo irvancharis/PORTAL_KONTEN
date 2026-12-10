@@ -567,68 +567,134 @@ export default function DiscoverPage({
                                 window.dispatchEvent(new PopStateEvent('popstate'));
                               }}
                             >
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flex: 1, minWidth: 0 }}>
-                                {evt.posterUrl || evt.poster || evt.imageUrl ? (
-                                  <img
-                                    src={evt.posterUrl || evt.poster || evt.imageUrl}
-                                    alt={evt.title}
-                                    style={{
-                                      width: '72px',
-                                      height: '92px',
-                                      objectFit: 'cover',
-                                      borderRadius: '10px',
-                                      flexShrink: 0,
-                                      border: '1px solid var(--border-color)',
-                                      boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-                                    }}
-                                  />
-                                ) : (
-                                  <div
-                                    style={{
-                                      width: '72px',
-                                      height: '92px',
-                                      borderRadius: '10px',
-                                      flexShrink: 0,
-                                      background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.15))',
-                                      border: '1px solid var(--border-color)',
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'center',
-                                      color: 'var(--text-secondary)'
-                                    }}
-                                  >
-                                    <Calendar size={24} style={{ opacity: 0.6 }} />
+                              {evt.posterUrl || evt.poster || evt.imageUrl ? (
+                                <img
+                                  src={evt.posterUrl || evt.poster || evt.imageUrl}
+                                  alt={evt.title}
+                                  style={{
+                                    width: '100%',
+                                    height: '160px',
+                                    objectFit: 'cover',
+                                    borderRadius: '12px',
+                                    border: '1px solid #e2e8f0',
+                                    display: 'block'
+                                  }}
+                                />
+                              ) : (
+                                <div
+                                  style={{
+                                    width: '100%',
+                                    height: '160px',
+                                    borderRadius: '12px',
+                                    background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.12))',
+                                    border: '1px solid #e2e8f0',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    color: 'var(--text-secondary)'
+                                  }}
+                                >
+                                  <Calendar size={28} style={{ opacity: 0.6 }} />
+                                </div>
+                              )}
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
+                                <div style={{ fontSize: '1.08rem', fontWeight: '700', color: '#0f172a', lineHeight: 1.3 }}>
+                                  {evt.title}
+                                </div>
+                                {evt.description && (
+                                  <div style={{ fontSize: '0.84rem', color: '#64748b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                    {evt.description}
                                   </div>
                                 )}
-                                <div className="split-card-info" style={{ minWidth: 0 }}>
-                                  <span className="split-card-name">{evt.title}</span>
-                                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                                    oleh <strong style={{ color: 'var(--text-primary)' }}>{evt.organizerName || evt.creatorName || evt.creator || 'Penyelenggara'}</strong>
-                                  </div>
-                                  <span className="split-card-meta" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px', marginTop: '8px' }}>
-                                    {evt.campaignBudget > 0 && (
-                                      <span style={{ display: 'flex', alignItems: 'center', color: 'var(--text-primary)', fontWeight: '800', fontSize: '1.05rem' }}>
-                                        <DollarSign size={15} style={{ marginRight: '2px', opacity: 0.9 }} />
-                                        <span>Rp {(evt.campaignBudget || 0).toLocaleString('id-ID')}</span>
-                                      </span>
-                                    )}
-                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                                      <MapPin size={13} style={{ marginRight: '6px', opacity: 0.7 }} />
-                                      <span>Lokasi: {evt.location || (evt.areaMode === 'regional' && evt.areaRegional ? evt.areaRegional : 'Online')}</span>
-                                    </span>
-                                    {evt.ticketPrice > 0 && (
-                                      <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: '0.78rem', color: '#059669', background: '#ecfdf5', border: '1px solid #a7f3d0', padding: '2px 10px', borderRadius: '999px', fontWeight: '700' }}>
-                                        Harga Tiket: Rp {Number(evt.ticketPrice).toLocaleString('id-ID')}
-                                      </span>
-                                    )}
-                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
-                                      <Clock size={13} style={{ marginRight: '6px', opacity: 0.8 }} />
-                                      <span>{(evt.deadline || evt.date) ? new Date(evt.deadline || evt.date).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Belum ditentukan'}</span>
-                                    </span>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
+                                  <span style={{
+                                    width: '24px',
+                                    height: '24px',
+                                    borderRadius: '50%',
+                                    background: '#0f172a',
+                                    color: '#ffffff',
+                                    fontSize: '0.68rem',
+                                    fontWeight: '700',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    flexShrink: 0
+                                  }}>
+                                    {(evt.organizerName || evt.creatorName || evt.creator || 'P').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
+                                  </span>
+                                  <span style={{ fontSize: '0.84rem', color: '#64748b', fontWeight: '500' }}>
+                                    {evt.organizerName || evt.creatorName || evt.creator || 'Penyelenggara'}
+                                  </span>
+                                </div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginTop: '2px' }}>
+                                  <span style={{
+                                    background: '#f1f5f9',
+                                    color: '#1e293b',
+                                    fontSize: '0.7rem',
+                                    fontWeight: '700',
+                                    padding: '4px 10px',
+                                    borderRadius: '999px',
+                                    letterSpacing: '0.03em'
+                                  }}>
+                                    EVENT
+                                  </span>
+                                  <span style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '4px',
+                                    background: '#fff1f2',
+                                    color: '#e11d48',
+                                    border: '1px solid #fecdd3',
+                                    fontSize: '0.7rem',
+                                    fontWeight: '700',
+                                    padding: '3px 10px',
+                                    borderRadius: '999px',
+                                    letterSpacing: '0.03em'
+                                  }}>
+                                    <MapPin size={11} />
+                                    {(evt.location || (evt.areaMode === 'regional' && evt.areaRegional ? evt.areaRegional : 'Online')).toUpperCase()}
                                   </span>
                                 </div>
                               </div>
-                              <span className="split-card-link-text" style={{ alignSelf: 'flex-end' }}>Lihat Detail →</span>
+                              <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '12px', marginTop: '4px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', flexWrap: 'wrap' }}>
+                                <div>
+                                  <div style={{ fontSize: '0.75rem', color: '#64748b', marginBottom: '2px' }}>Harga Tiket</div>
+                                  <div style={{ fontSize: '1.05rem', fontWeight: '800', color: '#0f172a' }}>
+                                    {evt.ticketPrice > 0 ? `Rp ${Number(evt.ticketPrice).toLocaleString('id-ID')}` : 'Gratis'}
+                                  </div>
+                                </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.75rem', color: '#64748b' }}>
+                                    <Calendar size={12} />
+                                    <span>Tanggal Acara</span>
+                                  </div>
+                                  <div style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '5px',
+                                    background: '#f8fafc',
+                                    border: '1px solid #e2e8f0',
+                                    borderRadius: '999px',
+                                    padding: '4px 10px',
+                                    fontSize: '0.76rem',
+                                    fontWeight: '700',
+                                    color: '#0f172a'
+                                  }}>
+                                    <Clock size={12} />
+                                    <span>{(() => {
+                                      const target = evt.deadline || evt.date;
+                                      if (!target) return 'Belum ditentukan';
+                                      const diff = new Date(target).getTime() - Date.now();
+                                      if (diff > 0) {
+                                        const days = Math.floor(diff / 86400000);
+                                        const hours = Math.floor((diff % 86400000) / 3600000);
+                                        return days > 0 ? `Sisa ${days} hari ${hours} jam` : `Sisa ${hours} jam`;
+                                      }
+                                      return new Date(target).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                                    })()}</span>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
                           );
                         })
@@ -719,60 +785,134 @@ export default function DiscoverPage({
                                 window.dispatchEvent(new PopStateEvent('popstate'));
                               }}
                             >
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flex: 1, minWidth: 0 }}>
-                                {evt.posterUrl || evt.poster || evt.imageUrl ? (
-                                  <img
-                                    src={evt.posterUrl || evt.poster || evt.imageUrl}
-                                    alt={evt.title}
-                                    style={{
-                                      width: '72px',
-                                      height: '92px',
-                                      objectFit: 'cover',
-                                      borderRadius: '10px',
-                                      flexShrink: 0,
-                                      border: '1px solid var(--border-color)',
-                                      boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-                                    }}
-                                  />
-                                ) : (
-                                  <div
-                                    style={{
-                                      width: '72px',
-                                      height: '92px',
-                                      borderRadius: '10px',
-                                      flexShrink: 0,
-                                      background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.15))',
-                                      border: '1px solid var(--border-color)',
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'center',
-                                      color: 'var(--text-secondary)'
-                                    }}
-                                  >
-                                    <Film size={24} style={{ opacity: 0.6 }} />
+                              {evt.posterUrl || evt.poster || evt.imageUrl ? (
+                                <img
+                                  src={evt.posterUrl || evt.poster || evt.imageUrl}
+                                  alt={evt.title}
+                                  style={{
+                                    width: '100%',
+                                    height: '160px',
+                                    objectFit: 'cover',
+                                    borderRadius: '12px',
+                                    border: '1px solid #e2e8f0',
+                                    display: 'block'
+                                  }}
+                                />
+                              ) : (
+                                <div
+                                  style={{
+                                    width: '100%',
+                                    height: '160px',
+                                    borderRadius: '12px',
+                                    background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.12))',
+                                    border: '1px solid #e2e8f0',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    color: 'var(--text-secondary)'
+                                  }}
+                                >
+                                  <Film size={28} style={{ opacity: 0.6 }} />
+                                </div>
+                              )}
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
+                                <div style={{ fontSize: '1.08rem', fontWeight: '700', color: '#0f172a', lineHeight: 1.3 }}>
+                                  {evt.title}
+                                </div>
+                                {evt.description && (
+                                  <div style={{ fontSize: '0.84rem', color: '#64748b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                    {evt.description}
                                   </div>
                                 )}
-                                <div className="split-card-info" style={{ minWidth: 0 }}>
-                                  <span className="split-card-name">{evt.title}</span>
-                                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                                    oleh <strong style={{ color: 'var(--text-primary)' }}>{evt.organizerName || evt.creatorName || evt.creator || 'Penyelenggara'}</strong>
-                                  </div>
-                                  <span className="split-card-meta" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px', marginTop: '8px' }}>
-                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                                      <MapPin size={13} style={{ marginRight: '6px', opacity: 0.7 }} />
-                                      <span>Area: {evt.areaMode === 'regional' && evt.areaRegional ? evt.areaRegional : 'Nasional (Semua Area)'}</span>
-                                    </span>
-                                    <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: '0.78rem', color: '#0f172a', background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '2px 10px', borderRadius: '999px', fontWeight: '700' }}>
-                                      Total Hadiah: Rp {(evt.campaignBudget || 0).toLocaleString('id-ID')}
-                                    </span>
-                                    <span style={{ display: 'flex', alignItems: 'center', fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
-                                      <Clock size={13} style={{ marginRight: '6px', opacity: 0.8 }} />
-                                      <span>{evt.deadline ? new Date(evt.deadline).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Tanpa batas waktu'}</span>
-                                    </span>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
+                                  <span style={{
+                                    width: '24px',
+                                    height: '24px',
+                                    borderRadius: '50%',
+                                    background: '#0f172a',
+                                    color: '#ffffff',
+                                    fontSize: '0.68rem',
+                                    fontWeight: '700',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    flexShrink: 0
+                                  }}>
+                                    {(evt.organizerName || evt.creatorName || evt.creator || 'P').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
+                                  </span>
+                                  <span style={{ fontSize: '0.84rem', color: '#64748b', fontWeight: '500' }}>
+                                    {evt.organizerName || evt.creatorName || evt.creator || 'Penyelenggara'}
+                                  </span>
+                                </div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginTop: '2px' }}>
+                                  <span style={{
+                                    background: '#f1f5f9',
+                                    color: '#1e293b',
+                                    fontSize: '0.7rem',
+                                    fontWeight: '700',
+                                    padding: '4px 10px',
+                                    borderRadius: '999px',
+                                    letterSpacing: '0.03em'
+                                  }}>
+                                    KOMPETISI
+                                  </span>
+                                  <span style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '4px',
+                                    background: '#fff1f2',
+                                    color: '#e11d48',
+                                    border: '1px solid #fecdd3',
+                                    fontSize: '0.7rem',
+                                    fontWeight: '700',
+                                    padding: '3px 10px',
+                                    borderRadius: '999px',
+                                    letterSpacing: '0.03em'
+                                  }}>
+                                    <MapPin size={11} />
+                                    {(evt.areaMode === 'regional' && evt.areaRegional ? evt.areaRegional : 'Nasional').toUpperCase()}
                                   </span>
                                 </div>
                               </div>
-                              <span className="split-card-link-text" style={{ alignSelf: 'flex-end' }}>Lihat Detail →</span>
+                              <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '12px', marginTop: '4px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', flexWrap: 'wrap' }}>
+                                <div>
+                                  <div style={{ fontSize: '0.75rem', color: '#64748b', marginBottom: '2px' }}>Total Hadiah</div>
+                                  <div style={{ fontSize: '1.05rem', fontWeight: '800', color: '#0f172a' }}>
+                                    Rp {(evt.campaignBudget || 0).toLocaleString('id-ID')}
+                                  </div>
+                                </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.75rem', color: '#64748b' }}>
+                                    <Calendar size={12} />
+                                    <span>Batas Waktu</span>
+                                  </div>
+                                  <div style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '5px',
+                                    background: '#f8fafc',
+                                    border: '1px solid #e2e8f0',
+                                    borderRadius: '999px',
+                                    padding: '4px 10px',
+                                    fontSize: '0.76rem',
+                                    fontWeight: '700',
+                                    color: '#0f172a'
+                                  }}>
+                                    <Clock size={12} />
+                                    <span>{(() => {
+                                      const target = evt.deadline;
+                                      if (!target) return 'Tanpa batas waktu';
+                                      const diff = new Date(target).getTime() - Date.now();
+                                      if (diff > 0) {
+                                        const days = Math.floor(diff / 86400000);
+                                        const hours = Math.floor((diff % 86400000) / 3600000);
+                                        return days > 0 ? `Sisa ${days} hari ${hours} jam` : `Sisa ${hours} jam`;
+                                      }
+                                      return new Date(target).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                                    })()}</span>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
                           );
                         })
