@@ -6970,6 +6970,12 @@ html {
 
 /* --- Full-Page Desktop Topbar Layout (No Left Sidebar) --- */
 @media (min-width: 769px) {
+  .navbar-container {
+    max-width: 1240px !important;
+    margin: 0 auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
   .navbar-left > button,
   .menu-toggle-btn,
   .sidebar,
@@ -6984,6 +6990,7 @@ html {
     max-width: 100% !important;
     padding-top: 24px !important;
   }
+  .main-content > div,
   .dashboard-container,
   .event-portal-container,
   .events-user-portal,
@@ -6996,5 +7003,18 @@ html {
     padding-left: 24px !important;
     padding-right: 24px !important;
     box-sizing: border-box !important;
+  }
+  .auth-card:has(.auth-register-grid),
+  .auth-card form {
+    max-width: 720px !important;
+  }
+  .auth-card form:has(input[placeholder*="nama lengkap" i]) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 18px !important;
+  }
+  .auth-card form:has(input[placeholder*="nama lengkap" i]) > button[type="submit"],
+  .auth-card form:has(input[placeholder*="nama lengkap" i]) > .auth-submit-btn {
+    grid-column: 1 / -1 !important;
   }
 }
