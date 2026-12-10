@@ -6914,11 +6914,16 @@ select:focus {
 }
 
 /* --- Beranda Campaign/Event Vertical Card (Banner Top) --- */
+.split-column {
+  min-width: 0 !important;
+}
 .split-card {
   flex-direction: column !important;
   align-items: stretch !important;
   gap: 12px !important;
   padding: 16px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
 }
 .split-card > div:first-child {
   flex-direction: column !important;
