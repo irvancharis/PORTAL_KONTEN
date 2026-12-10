@@ -7004,13 +7004,18 @@ html {
     padding-right: 24px !important;
     box-sizing: border-box !important;
   }
+  div:has(> .register-wide-card),
+  .register-wide-card {
+    max-width: 720px !important;
+    width: 100% !important;
+  }
   .register-wide-card form {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px 18px !important;
+    gap: 16px 20px !important;
+    animation: smoothFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .register-wide-card form > button[type="submit"],
-  .register-wide-card form > div:last-child {
+  .register-wide-card form > :not(.form-group) {
     grid-column: 1 / -1 !important;
   }
 }
