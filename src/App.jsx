@@ -2412,7 +2412,7 @@ export default function App() {
                     <button 
                       type="button" 
                       onClick={() => { setLoginModalMode('register'); setLoginError(''); }}
-                      style={{ background: 'none', border: 'none', color: 'var(--primary-color)', cursor: 'pointer', padding: 0, fontWeight: 'bold' }}
+                      style={{ background: 'none', border: 'none', color: '#0f172a', cursor: 'pointer', padding: '0 2px', fontWeight: '700', textDecoration: 'underline', textUnderlineOffset: '3px' }}
                     >
                       Daftar Baru
                     </button>
@@ -2423,7 +2423,7 @@ export default function App() {
                     <button 
                       type="button" 
                       onClick={() => { setLoginModalMode('login'); setLoginError(''); }}
-                      style={{ background: 'none', border: 'none', color: 'var(--primary-color)', cursor: 'pointer', padding: 0, fontWeight: 'bold' }}
+                      style={{ background: 'none', border: 'none', color: '#0f172a', cursor: 'pointer', padding: '0 2px', fontWeight: '700', textDecoration: 'underline', textUnderlineOffset: '3px' }}
                     >
                       Masuk disini
                     </button>
