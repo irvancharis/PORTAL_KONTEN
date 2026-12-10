@@ -6937,6 +6937,11 @@ select:focus {
   object-fit: cover !important;
   border-radius: 12px !important;
 }
+.campaign-avatar-initials {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
 
 /* --- Global Smooth Scroll & GPU-Accelerated Content Transitions --- */
 html {

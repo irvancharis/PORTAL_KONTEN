@@ -607,7 +607,7 @@ export default function DiscoverPage({
                                   </div>
                                 )}
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
-                                  <div style={{
+                                  <div className="campaign-avatar-initials" style={{
                                     width: '24px',
                                     height: '24px',
                                     borderRadius: '50%',
@@ -826,7 +826,7 @@ export default function DiscoverPage({
                                   </div>
                                 )}
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
-                                  <div style={{
+                                  <div className="campaign-avatar-initials" style={{
                                     width: '24px',
                                     height: '24px',
                                     borderRadius: '50%',
