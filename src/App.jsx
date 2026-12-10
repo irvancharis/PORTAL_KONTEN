@@ -84,7 +84,7 @@ export default function App() {
       wheelMultiplier: 0.85,
       touchMultiplier: 1.2,
       smoothWheel: true,
-      prevent: (node) => Boolean(node.closest?.('.modal-overlay, .modal-content, [data-lenis-prevent]')),
+      prevent: (node) => Boolean(node.closest?.('.modal-overlay, .modal-content, .full-page-login-container, [data-lenis-prevent]')),
     });
 
     let rafId = 0;
