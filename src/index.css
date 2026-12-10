@@ -7004,17 +7004,24 @@ html {
     padding-right: 24px !important;
     box-sizing: border-box !important;
   }
-  .auth-card:has(.auth-register-grid),
-  .auth-card form {
-    max-width: 720px !important;
-  }
-  .auth-card form:has(input[placeholder*="nama lengkap" i]) {
+  .register-wide-card form {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 14px 18px !important;
   }
-  .auth-card form:has(input[placeholder*="nama lengkap" i]) > button[type="submit"],
-  .auth-card form:has(input[placeholder*="nama lengkap" i]) > .auth-submit-btn {
+  .register-wide-card form > button[type="submit"],
+  .register-wide-card form > div:last-child {
     grid-column: 1 / -1 !important;
   }
+}
+
+/* --- Scroll Reveal Animation (Up & Down) --- */
+.scroll-reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scroll-reveal-item.is-in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
