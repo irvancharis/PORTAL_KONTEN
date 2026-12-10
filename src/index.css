@@ -6818,6 +6818,9 @@ select:focus {
 
 /* === Mobile Card Redesign: Creator 2-Row & Campaign Banner + 2-Col Footer === */
 @media (max-width: 768px) {
+  .desktop-topbar-nav {
+    display: none !important;
+  }
   .campaign-list-poster {
     width: 100% !important;
     height: 140px !important;
@@ -6954,5 +6957,20 @@ html {
   .admin-campaign-card,
   .creator-card {
     transition: none;
+  }
+}
+
+/* --- Full-Page Desktop Topbar Layout (No Left Sidebar) --- */
+@media (min-width: 769px) {
+  .sidebar,
+  .yt-sidebar,
+  aside.sidebar {
+    display: none !important;
+  }
+  .main-content,
+  .yt-main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }

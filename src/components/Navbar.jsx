@@ -737,6 +737,41 @@ export default function Navbar({
         {/* Right: User Avatar / Login Button */}
         <div className="navbar-right" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           {/* Theme Toggle Button */}
+          {/* Desktop Horizontal Menu (Celestix-style) */}
+          <div className="desktop-topbar-nav" style={{ display: 'flex', alignItems: 'center', gap: '4px', marginRight: '8px' }}>
+            {[
+              { id: 'discover', label: 'Beranda' },
+              { id: 'events', label: 'Campaign' },
+              { id: 'communities', label: 'Komunitas' },
+              { id: 'wallet', label: 'Dompet', requiresUser: true }
+            ]
+              .filter(tab => !tab.requiresUser || currentUser)
+              .map(tab => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleTabChange(tab.id)}
+                    style={{
+                      padding: '7px 14px',
+                      borderRadius: '10px',
+                      border: 'none',
+                      background: isActive ? '#eff6ff' : 'transparent',
+                      color: isActive ? '#2563eb' : '#475569',
+                      fontWeight: isActive ? '700' : '600',
+                      fontSize: '0.86rem',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      transition: 'all 0.2s'
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+          </div>
+
           <button
             onClick={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')}
             title={`Aktifkan Mode ${theme === 'dark' ? 'Terang' : 'Gelap'}`}
@@ -746,7 +781,7 @@ export default function Navbar({
               borderRadius: '50%',
               width: '38px',
               height: '38px',
-              display: 'flex',
+              display: 'none',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
