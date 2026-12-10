@@ -6925,9 +6925,11 @@ select:focus {
   align-items: stretch !important;
   gap: 12px !important;
 }
-.split-card > div:first-child > div:first-child {
+.split-card > div:first-child > div:first-child,
+.split-card > div:first-child > img {
   width: 100% !important;
   height: 150px !important;
+  object-fit: cover !important;
   border-radius: 12px !important;
 }
 
