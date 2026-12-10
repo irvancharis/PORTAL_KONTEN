@@ -6913,6 +6913,24 @@ select:focus {
   white-space: nowrap !important;
 }
 
+/* --- Beranda Campaign/Event Vertical Card (Banner Top) --- */
+.split-card {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  padding: 16px !important;
+}
+.split-card > div:first-child {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+.split-card > div:first-child > div:first-child {
+  width: 100% !important;
+  height: 150px !important;
+  border-radius: 12px !important;
+}
+
 /* --- Global Smooth Scroll & GPU-Accelerated Content Transitions --- */
 html {
   scroll-behavior: smooth;
