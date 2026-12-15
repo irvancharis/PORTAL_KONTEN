@@ -84,7 +84,20 @@ export default function App() {
       wheelMultiplier: 0.85,
       touchMultiplier: 1.2,
       smoothWheel: true,
-      prevent: (node) => Boolean(node.closest?.('.modal-overlay, .modal-content, .full-page-login-container, [data-lenis-prevent]')),
+      prevent: (node) => {
+        if (node.closest?.('.modal-overlay, .modal-content, .full-page-login-container, [data-lenis-prevent]')) {
+          return true;
+        }
+        let el = node;
+        while (el && el !== document.body && el !== document.documentElement) {
+          const style = window.getComputedStyle(el);
+          if ((style.overflowY === 'auto' || style.overflowY === 'scroll') && el.scrollHeight > el.clientHeight) {
+            return true;
+          }
+          el = el.parentElement;
+        }
+        return false;
+      },
     });
 
     let rafId = 0;
