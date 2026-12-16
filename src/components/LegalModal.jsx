@@ -187,12 +187,11 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'terms' }) {
                     3. Metode Pembayaran & Saluran Resmi
                   </h4>
                   <p style={{ margin: '0 0 6px 0' }}>
-                    Transaksi pembayaran dilakukan melalui transfer langsung ke Rekening Resmi Bank Mandiri:
+                    Seluruh transaksi pembayaran di platform <strong>ngonten.id</strong> hanya menggunakan metode <strong>QRIS</strong> resmi yang tersedia pada halaman checkout:
                   </p>
                   <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                    <li>Bank: <strong>Bank Mandiri</strong></li>
-                    <li>No. Rekening: <strong>127-000-999-888</strong></li>
-                    <li>Atas Nama: <strong>PT Ngonten Media Indonesia</strong></li>
+                    <li>Metode: <strong>QRIS</strong> (mendukung seluruh aplikasi e-wallet &amp; mobile banking di Indonesia)</li>
+                    <li>Konfirmasi: <strong>Terproses otomatis</strong> secara real-time segera setelah pembayaran berhasil</li>
                   </ul>
                 </div>
 
